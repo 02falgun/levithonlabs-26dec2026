@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+@plugin "tailwind-bootstrap-grid";
+
+/* Theme tokens generated from src/config/theme.json */
+@import "../styles/generated-theme.css";
+
+@import "../styles/safe.css";
+@import "../styles/utilities.css";
+
+@layer base {
+  @import "../styles/base.css";
+}
+
+@layer components {
+  @import "../styles/animations.css";
+  @import "../styles/components.css";
+  @import "../styles/navigation.css";
+  @import "../styles/buttons.css";
+}
+
+@import "../styles/light-theme.css";

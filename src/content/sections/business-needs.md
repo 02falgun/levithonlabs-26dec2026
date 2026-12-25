@@ -1,0 +1,26 @@
+---
+enable: true
+badge: ""
+title: "Our Approach to <strong>Business Transformation</strong>"
+items:
+  - icon: "FaCompass"
+    number: "01"
+    title: "UNDERSTAND"
+    content: "Listen closely to your business context, users, constraints and objectives before recommending any technology or creative direction."
+  - icon: "FaPenNib"
+    number: "02"
+    title: "DESIGN"
+    content: "Translate requirements into clear information architecture, visual identity and user interfaces aligned with your brand."
+  - icon: "FaCode"
+    number: "03"
+    title: "DEVELOP"
+    content: "Build reliable software, web platforms, AI workflows or multimedia deliverables with transparent progress checkpoints."
+  - icon: "FaRocket"
+    number: "04"
+    title: "LAUNCH"
+    content: "Validate quality across devices, configure deployment cleanly and prepare your team for day-to-day operation."
+  - icon: "FaArrowsRotate"
+    number: "05"
+    title: "IMPROVE"
+    content: "Gather real-world feedback, refine performance and continue supporting your digital presence as priorities evolve."
+---

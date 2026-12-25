@@ -1,0 +1,27 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="og-glow" cx="50%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#FFA057" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#E06B1F" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#03010E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="og-mark" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFA057"/>
+      <stop offset="1" stop-color="#E06B1F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#03010E"/>
+  <rect width="1200" height="630" fill="url(#og-glow)"/>
+  <rect x="48" y="48" width="1104" height="534" rx="36" fill="#0B0C17" fill-opacity="0.65" stroke="#202128" stroke-width="2"/>
+  <g transform="translate(108, 128)">
+    <rect width="72" height="72" rx="36" fill="url(#og-mark)"/>
+    <path d="M23 20H32V44.5H50.5V52H23V20Z" fill="white"/>
+    <path d="M39 20H47.5L52 31.2L43.2 35L39 20Z" fill="white" fill-opacity="0.88"/>
+    <text x="92" y="47" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="600" letter-spacing="-0.02em">Levithon</text>
+    <text x="236" y="47" fill="#FFA057" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="500">Labs</text>
+  </g>
+  <text x="108" y="305" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-0.03em">Technology meets</text>
+  <text x="108" y="382" fill="#FFA057" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-0.03em">creativity.</text>
+  <text x="108" y="452" fill="#DAD4DE" font-family="system-ui, -apple-system, sans-serif" font-size="26">Software Engineering · AI Research · Multimedia Production · Digital Strategy</text>
+  <text x="108" y="518" fill="#817E84" font-family="system-ui, -apple-system, sans-serif" font-size="22">Janakpurdham, Nepal  ·  levithonlabs.com</text>
+</svg>

@@ -1,0 +1,27 @@
+---
+enable: true
+badge: ""
+title: "Why Work With a <strong>Multidisciplinary Studio?</strong>"
+price_suffix: ""
+items:
+  - title: "Coordinated Project Planning"
+    icon: "FaDiagramProject"
+    description: "One roadmap aligning software scope, design milestones and launch goals."
+    price: "Single Team"
+  - title: "Software & Creative Collaboration"
+    icon: "FaLayerGroup"
+    description: "Engineers, AI researchers and visual designers working directly together."
+    price: "Unified Craft"
+  - title: "Consistent Brand Experience"
+    icon: "FaWandMagicSparkles"
+    description: "Your website, product interface, media and campaigns share one visual language."
+    price: "Cohesive Identity"
+  - title: "Clear Communication"
+    icon: "FaComments"
+    description: "Direct updates with the team building your work — no handoff friction between vendors."
+    price: "Direct Access"
+  - title: "Long-Term Technical Support"
+    icon: "FaShieldHalved"
+    description: "Structured handover and agreed ongoing support as your organization grows."
+    price: "Ongoing Care"
+---

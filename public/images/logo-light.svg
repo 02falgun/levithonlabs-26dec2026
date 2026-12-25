@@ -1,0 +1,13 @@
+<svg width="210" height="50" viewBox="0 0 210 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lev-mark-grad-light" x1="0" y1="0" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFA057"/>
+      <stop offset="1" stop-color="#E06B1F"/>
+    </linearGradient>
+  </defs>
+  <rect width="50" height="50" rx="25" fill="url(#lev-mark-grad-light)"/>
+  <path d="M16 14H22.2V31.2H35V36.5H16V14Z" fill="white"/>
+  <path d="M27.2 14H33.2L36.2 21.8L30.2 24.4L27.2 14Z" fill="white" fill-opacity="0.88"/>
+  <text x="61" y="32" fill="#1C140E" font-family="'Inter Tight', 'Urbanist', system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.02em">Levithon</text>
+  <text x="150" y="32" fill="#EA7A24" font-family="'Inter Tight', 'Urbanist', system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" letter-spacing="-0.01em">Labs</text>
+</svg>

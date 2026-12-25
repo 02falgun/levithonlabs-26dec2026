@@ -1,0 +1,44 @@
+{
+  "name": "levithon-labs-website",
+  "version": "1.0.0",
+  "description": "Official website for Levithon Labs",
+  "author": "Levithon Labs (design adapted from Automark by Themefisher, MIT License)",
+  "license": "MIT",
+  "packageManager": "pnpm@11.9.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/themeGenerator.js && next dev -p 3000",
+    "build": "node scripts/themeGenerator.js && next build",
+    "start": "next start -p 3000",
+    "check": "tsc --noEmit",
+    "format": "prettier -w ./src",
+    "security:secrets": "node scripts/securityCheck.mjs",
+    "security:audit": "pnpm audit --prod --audit-level=high"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "gray-matter": "^4.0.3",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "marked": "^18.0.5",
+    "next": "^16.5.3",
+    "postcss": "^8.5.35",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-icons": "^5.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.11",
+    "@tailwindcss/typography": "^0.5.20",
+    "eslint": "^10.6.0",
+    "prettier": "^3.8.5",
+    "prettier-plugin-tailwindcss": "^0.8.0",
+    "tailwind-bootstrap-grid": "^7.0.0",
+    "tailwindcss": "^4.3.1",
+    "typescript": "^6.0.3",
+    "@types/node": "26.0.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3"
+  }
+}

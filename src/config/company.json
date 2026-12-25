@@ -1,0 +1,20 @@
+{
+  "established": 2026,
+  "company_name": "Levithon Labs",
+  "legal_name": "Levithonlabs Innovation Private Limited",
+  "location": "Janakpurdham, Nepal",
+  "metrics": [
+    {
+      "value": "14+",
+      "label": "Projects Completed"
+    },
+    {
+      "value": "8",
+      "label": "Team Members"
+    },
+    {
+      "value": "5",
+      "label": "Cities"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lev-fav-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFA057"/>
+      <stop offset="1" stop-color="#E06B1F"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#lev-fav-grad)"/>
+  <path d="M20 17H28V39H44V46H20V17Z" fill="white"/>
+  <path d="M34 17H42L46 27.5L38 31L34 17Z" fill="white" fill-opacity="0.88"/>
+</svg>

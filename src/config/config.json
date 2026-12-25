@@ -1,0 +1,43 @@
+{
+  "site": {
+    "title": "Levithon Labs",
+    "base_url": "https://www.levithonlabs.com",
+    "base_path": "/",
+    "trailing_slash": false,
+    "favicon": "/images/favicon.svg",
+    "logo": "/images/logo.svg",
+    "logo_width": "188",
+    "logo_height": "45",
+    "logo_text": "Levithon Labs"
+  },
+  "settings": {
+    "sticky_header": true
+  },
+  "params": {
+    "contact_form_action": "/api/contact",
+    "checklist_form_action": "/api/contact",
+    "apply_form_action": "mailto:info@levithonlabs.com",
+    "copyright": "Copyright &copy; 2026 <strong>Levithonlabs Innovation Private Limited</strong>. All Rights Reserved.",
+    "footer_tagline": "Technology lab and creative studio in Janakpurdham, Nepal — uniting software engineering, AI research, multimedia production and digital strategy.",
+    "footer_email": "info@levithonlabs.com",
+    "footer_phone": "+977 9824842510",
+    "office_address": "04, Sardanagar, Janakpurdham, Nepal",
+    "working_hours": "Sunday to Friday, 9:30 AM to 6:30 PM (NPT)",
+    "legal_name": "Levithonlabs Innovation Private Limited",
+    "established": "2026"
+  },
+  "navigation_button": {
+    "enable": true,
+    "label": "Start a Project",
+    "link": "/contact"
+  },
+  "google_tag_manager": {
+    "enable": false,
+    "gtm_id": "GTM-XXXXXX"
+  },
+  "metadata": {
+    "meta_author": "Levithon Labs",
+    "meta_image": "/images/og-levithon.svg",
+    "meta_description": "Levithon Labs is a Nepal-based technology and creative agency offering software development, artificial intelligence, multimedia production and digital marketing services."
+  }
+}
