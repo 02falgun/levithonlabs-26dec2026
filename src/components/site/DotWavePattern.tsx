@@ -1,6 +1,5 @@
 export default function DotWavePattern({
   className = "",
-  variant = "orange",
 }: {
   className?: string;
   variant?: "orange" | "subtle" | "teal-orange";
@@ -13,13 +12,13 @@ export default function DotWavePattern({
     for (let col = 0; col < cols; col++) {
       const wave = Math.sin((col / cols) * Math.PI * 1.8 + row * 0.45);
       const yOffset = wave * 12;
-      const isAccent = (col + row) % 5 === 0 && variant !== "subtle";
+      const isAccent = (col + row) % 6 === 0;
       dots.push({
         cx: 16 + col * 24,
         cy: 20 + row * 22 + yOffset,
-        r: isAccent ? 3.2 : 2.1,
-        fill: isAccent ? "#F28430" : "#FDBA74",
-        opacity: isAccent ? 0.5 : variant === "subtle" ? 0.2 : 0.36,
+        r: isAccent ? 3 : 2,
+        fill: isAccent ? "#F12602" : "#919191",
+        opacity: isAccent ? 0.55 : 0.2,
       });
     }
   }

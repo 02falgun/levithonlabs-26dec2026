@@ -1,9 +1,8 @@
 import type { Project } from "@/types";
 
 /**
- * Verified initial portfolio entries from https://www.levithonlabs.com/
- * Used by the SQL seed script and as a read-only preview fallback ONLY when
- * Supabase environment variables are not yet configured.
+ * Verified portfolio entries from https://www.levithonlabs.com/
+ * Primary static data source for the homepage, /portfolio, and detail pages.
  */
 export const INITIAL_PROJECTS: Project[] = [
   {
@@ -38,7 +37,7 @@ export const INITIAL_PROJECTS: Project[] = [
     live_url: "https://imculturalvillage.com/",
     github_url: null,
     publication_url: null,
-    cover_image: null,
+    cover_image: "/images/work-im-cultural-village.jpg",
     client_logo: null,
     gallery: [],
     video_url: null,
@@ -50,7 +49,7 @@ export const INITIAL_PROJECTS: Project[] = [
     seo_title: "IM Cultural Village | Levithon Labs Portfolio",
     seo_description:
       "Hospitality website for Incredible Mithila Culture Village presenting accommodations, surroundings and Mithila heritage.",
-    og_image: null,
+    og_image: "/images/work-im-cultural-village.jpg",
     created_at: "2026-01-01T00:00:00.000Z",
     updated_at: "2026-01-01T00:00:00.000Z",
     published_at: "2026-01-01T00:00:00.000Z",
@@ -87,7 +86,7 @@ export const INITIAL_PROJECTS: Project[] = [
     live_url: "https://zexolt.com/",
     github_url: null,
     publication_url: null,
-    cover_image: null,
+    cover_image: "/images/work-zexolt.jpg",
     client_logo: null,
     gallery: [],
     video_url: null,
@@ -99,7 +98,7 @@ export const INITIAL_PROJECTS: Project[] = [
     seo_title: "Zexolt | Levithon Labs Portfolio",
     seo_description:
       "Digital platform for managing NFC visiting cards across personal, corporate, business and educational use cases.",
-    og_image: null,
+    og_image: "/images/work-zexolt.jpg",
     created_at: "2026-01-02T00:00:00.000Z",
     updated_at: "2026-01-02T00:00:00.000Z",
     published_at: "2026-01-02T00:00:00.000Z",
@@ -137,7 +136,7 @@ export const INITIAL_PROJECTS: Project[] = [
     live_url: "https://lashwithme1.com/",
     github_url: null,
     publication_url: null,
-    cover_image: null,
+    cover_image: "/images/work-lash-with-me.jpg",
     client_logo: null,
     gallery: [],
     video_url: null,
@@ -149,7 +148,7 @@ export const INITIAL_PROJECTS: Project[] = [
     seo_title: "Lash With Me | Levithon Labs Portfolio",
     seo_description:
       "Website for a Sydney lash and brow studio featuring service listings, pricing, appointment booking and a visual gallery.",
-    og_image: null,
+    og_image: "/images/work-lash-with-me.jpg",
     created_at: "2026-01-03T00:00:00.000Z",
     updated_at: "2026-01-03T00:00:00.000Z",
     published_at: "2026-01-03T00:00:00.000Z",
@@ -186,7 +185,7 @@ export const INITIAL_PROJECTS: Project[] = [
     live_url: "https://gfsgroup.au/",
     github_url: null,
     publication_url: null,
-    cover_image: null,
+    cover_image: "/images/work-gfs-group.jpg",
     client_logo: null,
     gallery: [],
     video_url: null,
@@ -198,7 +197,7 @@ export const INITIAL_PROJECTS: Project[] = [
     seo_title: "GFS Group | Levithon Labs Portfolio",
     seo_description:
       "Multi-brand corporate website for cleaning and workforce services in Australia.",
-    og_image: null,
+    og_image: "/images/work-gfs-group.jpg",
     created_at: "2026-01-04T00:00:00.000Z",
     updated_at: "2026-01-04T00:00:00.000Z",
     published_at: "2026-01-04T00:00:00.000Z",
@@ -235,7 +234,7 @@ export const INITIAL_PROJECTS: Project[] = [
     live_url: null,
     github_url: null,
     publication_url: "https://doi.org/10.1109/IC-CGU67042.2025.11338087",
-    cover_image: null,
+    cover_image: "/images/work-ear-biometric.jpg",
     client_logo: null,
     gallery: [],
     video_url: null,
@@ -247,7 +246,7 @@ export const INITIAL_PROJECTS: Project[] = [
     seo_title: "Ear Biometric Identification via Transfer Learning | Levithon Labs",
     seo_description:
       "IEEE IC-CGU 2025 research study evaluating pretrained convolutional neural networks for ear biometric identification.",
-    og_image: null,
+    og_image: "/images/work-ear-biometric.jpg",
     created_at: "2025-01-01T00:00:00.000Z",
     updated_at: "2025-01-01T00:00:00.000Z",
     published_at: "2025-01-01T00:00:00.000Z",

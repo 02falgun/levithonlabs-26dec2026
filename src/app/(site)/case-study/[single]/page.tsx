@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import ProjectDetailView from "@/components/site/ProjectDetailView";
 import { getPublishedProjectBySlug, getPublishedProjects } from "@/lib/projects";
 
-export const revalidate = 60;
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const { data: projects } = await getPublishedProjects();

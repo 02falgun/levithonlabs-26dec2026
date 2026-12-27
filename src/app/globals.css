@@ -1,10 +1,45 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/forms";
-@plugin "@tailwindcss/typography";
 @plugin "tailwind-bootstrap-grid";
 
-/* Theme tokens generated from src/config/theme.json */
-@import "../styles/generated-theme.css";
+/* Theme tokens (colors/sizes as runtime CSS vars so dark mode overrides work) */
+@theme {
+  /* === Colors === */
+  --color-primary: #F28430;
+  --color-primary-light: #E06B1F;
+  --color-secondary: #DC2626;
+  --color-navy: #1F1915;
+  --color-teal: #D96B27;
+  --color-body: #FFFFFF;
+  --color-border: #F3E1D3;
+  --color-light: #FFFFFF;
+  --color-dark: #FFF7F0;
+  --color-text: #4A4139;
+  --color-text-dark: #75685D;
+  --color-text-light: #1F1915;
+
+  /* === Font Sizes === */
+  --text-base: 16px;
+  --text-base-sm: 12.8px;
+  --text-h6: 1.25rem;
+  --text-h6-sm: 1.125rem;
+  --text-h5: 1.5625rem;
+  --text-h5-sm: 1.40625rem;
+  --text-h4: 1.953125rem;
+  --text-h4-sm: 1.7578125rem;
+  --text-h3: 2.44140625rem;
+  --text-h3-sm: 2.197265625rem;
+  --text-h2: 3.0517578125rem;
+  --text-h2-sm: 2.74658203125rem;
+  --text-h1: 3.814697265625rem;
+  --text-h1-sm: 3.4332275390625rem;
+}
+
+/* Next.js font variables wired via @theme inline */
+@theme inline {
+  --font-primary: var(--font-inter-tight), "Inter Tight", sans-serif;
+  --font-secondary: var(--font-urbanist), "Urbanist", sans-serif;
+}
 
 @import "../styles/utilities.css";
 

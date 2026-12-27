@@ -40,7 +40,7 @@ export function proxy(request: NextRequest) {
     });
   }
 
-  // 3. Block common scanner / exploit probe paths before invoking SSR
+  // 3. Block common scanner / exploit probe paths
   let decodedPath = pathname;
   try {
     decodedPath = decodeURIComponent(pathname);
@@ -62,24 +62,10 @@ export function proxy(request: NextRequest) {
     });
   }
 
-  // 4. Restrict HTTP methods on /api/contact
-  if (pathname === "/api/contact" && request.method !== "POST") {
-    return NextResponse.json(
-      { success: false, error: "Method Not Allowed" },
-      {
-        status: 405,
-        headers: {
-          Allow: "POST",
-          "Cache-Control": "no-store",
-        },
-      },
-    );
-  }
-
   return NextResponse.next();
 }
 
 export const config = {
-  // Run on page and API routes, skipping immutable static build/media assets
+  // Run on page routes, skipping immutable static build/media assets
   matcher: ["/((?!_next/static|_next/image|images/|favicon\\.svg).*)"],
 };

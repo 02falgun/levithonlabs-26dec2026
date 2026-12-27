@@ -75,9 +75,9 @@ export default function PricingSection({
             return (
               <div
                 key={plan.title}
-                className={`ll-card p-8 flex flex-col justify-between relative overflow-hidden ${
+                className={`hp-card p-8 flex flex-col justify-between relative overflow-hidden ${
                   plan.is_featured
-                    ? "border-[var(--ll-orange)] shadow-lg"
+                    ? "border-[#F12602]"
                     : "ll-card-hover"
                 }`}
               >
@@ -136,20 +136,18 @@ export default function PricingSection({
                         key={f.label}
                         className="flex items-start gap-2.5 text-sm"
                       >
-                        {f.included ? (
-                          <span className="size-4.5 rounded-full bg-[var(--ll-teal)]/15 text-[var(--ll-teal)] flex items-center justify-center shrink-0 mt-0.5 text-[11px] font-bold">
-                            ✓
-                          </span>
-                        ) : (
-                          <span className="size-4.5 rounded-full bg-[var(--ll-mist)] text-[var(--ll-muted)] flex items-center justify-center shrink-0 mt-0.5 text-[11px]">
-                            –
-                          </span>
-                        )}
+                        <span
+                          className={`font-bold shrink-0 mt-0.5 ${
+                            f.included ? "text-[#F12602]" : "text-[#919191]"
+                          }`}
+                        >
+                          {f.included ? "✓" : "–"}
+                        </span>
                         <span
                           className={
                             f.included
-                              ? "text-[var(--ll-ink)]"
-                              : "text-[var(--ll-muted)]"
+                              ? "text-[var(--hp-ink)]"
+                              : "text-[#919191]"
                           }
                         >
                           {f.label}

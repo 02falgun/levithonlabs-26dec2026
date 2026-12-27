@@ -43,7 +43,7 @@ const SHORT_LABELS: Record<string, string> = {
   "Software Development": "Software",
   "Artificial Intelligence & Research": "AI & Research",
   "Multimedia Production": "Multimedia",
-  "Digital Marketing & Strategy": "Digital Strategy",
+  "Digital Marketing & Strategy": "Strategy",
 };
 
 export default function PortfolioBrowser({
@@ -90,18 +90,16 @@ export default function PortfolioBrowser({
 
   if (errorMessage) {
     return (
-      <div className="ll-card p-10 text-center">
-        <h3 className="text-xl font-bold text-[var(--ll-ink)] mb-2">
-          Portfolio Temporarily Unavailable
-        </h3>
-        <p className="text-[var(--ll-body)] max-w-xl mx-auto">{errorMessage}</p>
+      <div className="hp-card p-10 text-center">
+        <h3 className="text-xl font-bold mb-2">Portfolio Temporarily Unavailable</h3>
+        <p className="text-[var(--hp-body)] max-w-xl mx-auto">{errorMessage}</p>
       </div>
     );
   }
 
   return (
     <div className="space-y-8">
-      <div className="ll-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="hp-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div
           className="flex flex-wrap gap-2"
           role="tablist"
@@ -116,10 +114,10 @@ export default function PortfolioBrowser({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer ${
                   active
-                    ? "ll-pill-active shadow-sm"
-                    : "bg-[var(--ll-mist)] text-[var(--ll-body)] hover:text-[var(--ll-ink)] hover:border-[var(--ll-teal)] border border-[var(--ll-border)]"
+                    ? "bg-[#F12602] text-white"
+                    : "bg-[var(--hp-soft)] text-[var(--hp-body)] hover:text-[#F12602]"
                 }`}
               >
                 {SHORT_LABELS[category] ?? category}
@@ -135,27 +133,26 @@ export default function PortfolioBrowser({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search projects..."
             aria-label="Search portfolio projects"
-            className="ll-input py-2 text-sm"
+            className="ll-input py-2.5 text-sm rounded-full"
           />
         </div>
       </div>
 
       {filtered.length > 0 ? (
-        <div className="grid gap-6">
-          {filtered.map((project) => (
+        <div className="grid md:grid-cols-2 gap-7">
+          {filtered.map((project, idx) => (
             <ProjectCardView
               key={project.id || project.slug}
               project={project}
               href={`/portfolio/${project.slug}`}
+              index={idx}
             />
           ))}
         </div>
       ) : (
-        <div className="ll-card p-12 text-center">
-          <h3 className="text-xl font-bold text-[var(--ll-ink)] mb-2">
-            No matching projects
-          </h3>
-          <p className="text-[var(--ll-body)] mb-6">
+        <div className="hp-card p-12 text-center">
+          <h3 className="text-xl font-bold mb-2">No matching projects</h3>
+          <p className="text-[var(--hp-body)] mb-6">
             {projects.length === 0
               ? "Published projects will appear here shortly."
               : "Try another category or search term."}

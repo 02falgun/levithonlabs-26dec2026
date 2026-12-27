@@ -1,22 +1,12 @@
 import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
-const hasTurnstile = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
 
 const scriptSrc = [
   "'self'",
   "'unsafe-inline'",
   ...(isProd ? [] : ["'unsafe-eval'"]),
-  ...(hasTurnstile ? ["https://challenges.cloudflare.com"] : []),
 ].join(" ");
-
-const connectSrc = [
-  "'self'",
-  "https://*.supabase.co",
-  ...(hasTurnstile ? ["https://challenges.cloudflare.com"] : []),
-].join(" ");
-
-const frameSrc = hasTurnstile ? "https://challenges.cloudflare.com" : "'none'";
 
 const cspDirectives = [
   "default-src 'self'",
@@ -24,8 +14,8 @@ const cspDirectives = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self' data:",
-  `connect-src ${connectSrc}`,
-  `frame-src ${frameSrc}`,
+  "connect-src 'self'",
+  "frame-src 'none'",
   "media-src 'self' https:",
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -61,13 +51,6 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
     dangerouslyAllowSVG: false,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**.supabase.co",
-        pathname: "/storage/v1/object/public/**",
-      },
-    ],
   },
   async headers() {
     return [
@@ -96,12 +79,6 @@ const nextConfig: NextConfig = {
             key: "Cache-Control",
             value: "public, max-age=3600, stale-while-revalidate=86400",
           },
-        ],
-      },
-      {
-        source: "/api/:path*",
-        headers: [
-          { key: "Cache-Control", value: "no-store, max-age=0" },
         ],
       },
     ];

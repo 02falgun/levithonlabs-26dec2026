@@ -3,8 +3,7 @@ import ProjectDetailView from "@/components/site/ProjectDetailView";
 import config from "@/config/config.json";
 import { getPublishedProjectBySlug, getPublishedProjects } from "@/lib/projects";
 
-export const revalidate = 60;
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const { data: projects } = await getPublishedProjects();

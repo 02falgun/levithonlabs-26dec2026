@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import DynamicIcon from "@/components/helpers/DynamicIcon";
 import ProjectCardView from "@/components/portfolio/ProjectCardView";
-import BrandsCarousel from "@/components/site/BrandsCarousel";
-import BusinessNeeds from "@/components/site/BusinessNeeds";
 import CallToAction from "@/components/site/CallToAction";
-import ComparisonRow from "@/components/site/ComparisonRow";
-import DotWavePattern from "@/components/site/DotWavePattern";
+import ContactForm from "@/components/site/ContactForm";
 import FaqSection from "@/components/site/FaqSection";
-import LeadGeneration from "@/components/site/LeadGeneration";
-import OurStory from "@/components/site/OurStory";
-import PricingSection from "@/components/site/PricingSection";
-import TestimonialSection from "@/components/site/TestimonialSection";
+import HaptoPricingSplit from "@/components/site/HaptoPricingSplit";
+import SectionIndex from "@/components/site/SectionIndex";
+import config from "@/config/config.json";
 import { readMarkdownEntry } from "@/lib/content";
-import { getFeaturedProjects } from "@/lib/projects";
-import type { HomepageData, PricingData } from "@/types";
-
-export const revalidate = 60;
+import { getPublishedProjects } from "@/lib/projects";
+import type {
+  BrandsSection,
+  BusinessNeedsSection,
+  HomepageData,
+  OurStorySection,
+  PricingData,
+  TestimonialSection as TestimonialSectionType,
+} from "@/types";
 
 export const metadata: Metadata = {
   title: "Levithon Labs | Software Development, AI & Creative Agency in Nepal",
@@ -31,438 +33,595 @@ const SERVICE_PATHS = [
   "/services/strategy",
 ];
 
-const SERVICE_ICONS = ["FaCode", "FaBrain", "FaPalette", "FaChartLine"];
+const APPROACH_ICONS = ["FaCompass", "FaLayerGroup", "FaCode", "FaRocket"];
 
 export default async function HomePage() {
   const { data: homepageData } =
     readMarkdownEntry<HomepageData>("homepage/-index.md");
   const { data: pricingData } =
     readMarkdownEntry<PricingData>("pricing/-index.md");
-  const { data: featuredProjects } = await getFeaturedProjects(3);
+  const { data: brandsData } =
+    readMarkdownEntry<BrandsSection>("sections/brands.md");
+  const { data: storyData } =
+    readMarkdownEntry<OurStorySection>("sections/our-story.md");
+  const { data: approachData } = readMarkdownEntry<BusinessNeedsSection>(
+    "sections/business-needs.md",
+  );
+  const { data: principlesData } = readMarkdownEntry<TestimonialSectionType>(
+    "sections/testimonial.md",
+  );
+  const { data: allProjects } = await getPublishedProjects();
 
-  const heroWorkItems = [
-    {
-      title: "IM Cultural Village",
-      tag: "Hospitality Website",
-      meta: "Nepal",
-      href: "/portfolio/im-cultural-village",
-    },
-    {
-      title: "Zexolt",
-      tag: "NFC & SaaS Platform",
-      meta: "Digital Identity",
-      href: "/portfolio/zexolt",
-    },
-    {
-      title: "Lash With Me",
-      tag: "Booking & Brand Website",
-      meta: "Sydney, Australia",
-      href: "/portfolio/lash-with-me",
-    },
-    {
-      title: "Ear Biometric Identification",
-      tag: "IEEE IC-CGU 2025",
-      meta: "AI Research",
-      href: "/portfolio/ear-biometric-identification",
-    },
-  ];
+  const selectedWork = allProjects.slice(0, 4);
+  const brandNames = brandsData.names ?? [];
+  const marqueeRow = [...brandNames, ...brandNames];
+  const approachCards = approachData.items.slice(0, 4);
+  const founderInitials = storyData.ceo.name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() ?? "")
+    .join("");
 
   return (
     <>
-      {/* 1. Bright Light-Orange & White Split Hero */}
-      <section className="ll-navy-band relative overflow-hidden border-b pt-28 pb-24 lg:pt-36 lg:pb-28">
-        <DotWavePattern className="absolute right-0 top-16 w-[440px] lg:w-[540px] opacity-85" />
-        <div className="container relative z-10">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            {/* Left Copy */}
-            <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full ll-band-pill text-xs font-semibold uppercase tracking-wider mb-6">
-                <span className="size-2 rounded-full bg-[var(--ll-orange)]" />
-                Technology Lab &amp; Creative Studio · Nepal
-              </span>
+      {/* ── HERO (Dark #1B1717 Hapto Signature Split Display) ──────────── */}
+      <section className="hp-dark-band min-h-[88svh] flex flex-col justify-between pt-32 pb-10 lg:pt-40 lg:pb-12 relative overflow-hidden">
+        <img
+          src="/images/hapto-hero-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-linear-to-r from-[#1B1717]/88 via-[#1B1717]/68 to-[#1B1717]/55"
+        />
+        <div className="container my-auto relative z-10">
+          <div className="grid lg:grid-cols-12 gap-10 items-end">
+            <div className="lg:col-span-9">
+              <h1 className="font-secondary font-bold text-[#E2E2E2] text-[64px] sm:text-[108px] lg:text-[148px] xl:text-[184px] leading-[0.88] tracking-[-0.045em]">
+                <span className="inline-flex items-start">
+                  Levithon
+                  <span
+                    className="inline-flex items-center justify-center size-7 sm:size-10 rounded-full border-2 border-[#FACC15] text-[#FACC15] text-xs sm:text-base font-bold ml-2 mt-2 sm:mt-4"
+                    aria-hidden="true"
+                  >
+                    ®
+                  </span>
+                </span>
+                <span className="block text-[#919191]">labs</span>
+              </h1>
+            </div>
 
-              <h1
-                className="text-4xl sm:text-5xl lg:text-6xl font-bold ll-band-heading leading-[1.08] mb-6 hasHighlight"
-                dangerouslySetInnerHTML={{ __html: homepageData.banner.title }}
-              />
-
-              <p className="text-base sm:text-lg ll-band-body max-w-xl leading-relaxed mb-8">
+            <div className="lg:col-span-3 lg:pb-3 space-y-6">
+              <p className="text-[#B5B5B5] text-base leading-relaxed">
                 {homepageData.banner.content}
               </p>
-
-              <div className="flex flex-wrap gap-3 mb-10">
-                <Link
-                  href={homepageData.banner.button_primary.link}
-                  className="btn btn-primary"
-                >
-                  {homepageData.banner.button_primary.label}
-                </Link>
-                <Link
-                  href={homepageData.banner.button_secondary.link}
-                  className="btn btn-outline-light"
-                >
-                  {homepageData.banner.button_secondary.label}
+              <div className="flex flex-wrap items-center gap-3">
+                <Link href="/contact" className="btn btn-primary">
+                  Start a project <span aria-hidden="true">↗</span>
                 </Link>
               </div>
+            </div>
+          </div>
+        </div>
 
-              {/* Inline Credibility Stats */}
-              <div className="flex flex-wrap gap-x-10 gap-y-4 pt-6 border-t ll-band-divider">
-                {homepageData.single_testimonial.stats.map((stat) => (
-                  <div key={stat.label}>
-                    <div className="font-secondary font-bold text-2xl sm:text-3xl ll-band-heading leading-none">
-                      {stat.value}
-                    </div>
-                    <div className="text-xs ll-band-muted mt-1.5">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
+        {/* Bottom Hero Strip */}
+        <div className="container pt-14 mt-auto relative z-10">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-white/12">
+            <div className="flex items-center gap-3 text-xs sm:text-sm text-[#919191]">
+              <span>© {config.params.established} — Levithon Labs</span>
+              <span className="text-[#F12602] font-bold tracking-tighter" aria-hidden="true">
+                ///
+              </span>
+              <span className="hidden sm:inline">Janakpurdham, Nepal</span>
+            </div>
+
+            {/* Real Company Credentials Pill (no fake Google reviews) */}
+            <div className="inline-flex flex-wrap items-center gap-4 px-5 py-2.5 rounded-full bg-white/6 border border-white/12 backdrop-blur-sm">
+              {homepageData.single_testimonial.stats.map((stat, idx) => (
+                <div key={stat.label} className="flex items-center gap-2 text-xs">
+                  {idx > 0 && <span className="text-white/20">·</span>}
+                  <span className="font-secondary font-bold text-sm text-white">
+                    {stat.value}
+                  </span>
+                  <span className="text-[#919191]">{stat.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── ( + 01 ) OUR STORY (Light #F4F4F4) ─────────────────────────── */}
+      <section className="section hp-light-band">
+        <div className="container">
+          <SectionIndex label="Our Story" index="01" />
+
+          <div className="grid lg:grid-cols-12 gap-8 items-start mb-12">
+            {/* Compact White Founder Card */}
+            <div className="lg:col-span-3 hp-card p-5 max-w-xs">
+              <div className="flex items-center gap-4">
+                <div className="size-16 rounded-xl bg-[#1B1717] text-white font-secondary font-bold text-xl flex items-center justify-center shrink-0">
+                  {founderInitials || "LL"}
+                </div>
+                <div>
+                  <p className="font-bold text-[var(--hp-ink)] text-sm">
+                    {storyData.ceo.name}
+                  </p>
+                  <p className="text-xs text-[var(--hp-eyebrow)] mt-0.5">
+                    {storyData.ceo.role}
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Right Selected Work Panel */}
-            <div className="lg:col-span-5">
-              <div className="ll-band-panel rounded-2xl p-6 backdrop-blur-sm">
-                <div className="flex items-center justify-between mb-5 pb-4 border-b ll-band-divider">
-                  <span className="text-xs font-semibold uppercase tracking-wider ll-band-accent">
-                    Selected Work
-                  </span>
-                  <Link
-                    href="/portfolio"
-                    className="text-xs font-semibold ll-band-heading hover:text-[var(--ll-orange)] transition-colors"
-                  >
-                    View All →
-                  </Link>
-                </div>
-                <div className="space-y-3">
-                  {heroWorkItems.map((item, idx) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="group ll-band-tile flex items-center justify-between gap-4 rounded-xl px-4 py-3.5"
+            {/* Large Two-Tone Statement */}
+            <div className="lg:col-span-9 space-y-7">
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold leading-[1.14] tracking-[-0.025em]">
+                We bring together software engineering, AI research and creative
+                production{" "}
+                <span className="hp-two-tone-muted">
+                  to build meaningful digital products and lasting brand
+                  experiences for growing businesses.
+                </span>
+              </h2>
+              <Link href="/about" className="btn btn-outline">
+                About us <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* 3-Column Bento Row */}
+          <div className="grid lg:grid-cols-12 gap-5">
+            {/* KPI Card */}
+            <div className="lg:col-span-3 hp-card p-8 flex flex-col justify-between min-h-60">
+              <p className="text-xs uppercase tracking-[0.06em] text-[var(--hp-eyebrow)]">
+                Projects Completed
+              </p>
+              <div className="font-secondary font-bold text-6xl lg:text-7xl text-[var(--hp-ink)] tracking-tight leading-none mt-8">
+                14<span className="text-[#F12602]">+</span>
+              </div>
+              <p className="text-xs text-[var(--hp-muted)] mt-4">
+                Across Nepal &amp; Australia
+              </p>
+            </div>
+
+            {/* Highlight Research Card (replaces fake quote) */}
+            <div className="lg:col-span-5 hp-card p-8 flex flex-col justify-between min-h-60">
+              <span className="font-secondary font-bold text-5xl text-[#F12602] leading-none" aria-hidden="true">
+                “
+              </span>
+              <p className="text-lg sm:text-xl font-semibold leading-snug text-[var(--hp-ink)] my-4">
+                Peer-reviewed AI research published at IEEE IC-CGU 2025,{" "}
+                <span className="hp-two-tone-muted">
+                  evaluating pretrained convolutional neural networks for ear
+                  biometric identification.
+                </span>
+              </p>
+              <div className="flex items-center justify-between gap-4 pt-4 border-t border-[var(--hp-border)]">
+                <span className="text-xs font-medium text-[var(--hp-eyebrow)]">
+                  IEEE Xplore · Bhubaneswar, India
+                </span>
+                <Link
+                  href="/portfolio/ear-biometric-identification"
+                  className="text-xs font-semibold text-[#F12602] hover:underline shrink-0"
+                >
+                  Read summary ↗
+                </Link>
+              </div>
+            </div>
+
+            {/* Brand Recognition Marquee Card */}
+            <div className="lg:col-span-4 hp-card p-8 flex flex-col justify-between min-h-60 overflow-hidden">
+              <p className="text-xs uppercase tracking-[0.06em] text-[var(--hp-eyebrow)] mb-6">
+                Clients &amp; Collaborators
+              </p>
+              <div className="space-y-3 overflow-hidden -mx-8">
+                <div className="hp-marquee-track gap-3 px-4">
+                  {marqueeRow.map((name, i) => (
+                    <span
+                      key={`r1-${i}`}
+                      className="px-4 py-2 rounded-full border border-[var(--hp-border)] bg-[var(--hp-canvas)] text-xs font-semibold text-[var(--hp-ink)] whitespace-nowrap"
                     >
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 text-[11px] font-semibold ll-band-accent uppercase tracking-wider">
-                          <span>0{idx + 1}</span>
-                          <span>·</span>
-                          <span className="truncate">{item.tag}</span>
-                        </div>
-                        <div className="ll-band-heading font-bold text-[15px] mt-0.5 truncate group-hover:text-[var(--ll-orange)] transition-colors">
-                          {item.title}
-                        </div>
-                      </div>
-                      <div className="text-right shrink-0">
-                        <span className="text-[11px] ll-band-muted block">
-                          {item.meta}
-                        </span>
-                        <span className="ll-band-accent text-sm font-bold">
-                          →
-                        </span>
-                      </div>
-                    </Link>
+                      {name}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-2 px-8">
+                  {brandNames.slice(0, 3).map((name) => (
+                    <span
+                      key={`r2-${name}`}
+                      className="px-3 py-1 rounded-full bg-[var(--hp-soft)] text-[11px] font-medium text-[var(--hp-body)]"
+                    >
+                      {name}
+                    </span>
                   ))}
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-linear-to-r from-[#F28430] via-[#FDBA74] to-transparent" />
       </section>
 
-      {/* 2. Paxus-Style Dual Audience Pathway Strip */}
-      <section className="relative z-20 -mt-10 pb-6">
+      {/* ── ( + 02 ) WORK SHOWCASE (Light #F4F4F4) ─────────────────────── */}
+      <section className="section hp-light-band pt-8">
         <div className="container">
-          <div className="grid md:grid-cols-2 gap-4">
-            <Link
-              href="/contact"
-              className="group ll-card ll-card-hover p-6 sm:p-7 flex items-center justify-between gap-5 border-l-4 border-l-[var(--ll-orange)]"
-            >
-              <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ll-orange)] block mb-1">
-                  For Businesses &amp; Startups
-                </span>
-                <h2 className="text-lg sm:text-xl font-bold text-[var(--ll-ink)] group-hover:text-[var(--ll-orange)] transition-colors">
-                  Build a website, app or SaaS platform
-                </h2>
-                <p className="text-sm text-[var(--ll-muted)] mt-1">
-                  Fixed proposals &amp; milestone-based delivery in NPR or USD.
-                </p>
-              </div>
-              <span className="size-10 rounded-lg bg-[var(--ll-orange-soft)] text-[var(--ll-orange)] flex items-center justify-center shrink-0 font-bold group-hover:translate-x-0.5 transition-transform">
-                →
-              </span>
-            </Link>
+          <SectionIndex label="Work Showcase" index="02" />
 
-            <Link
-              href="/services"
-              className="group ll-card ll-card-hover p-6 sm:p-7 flex items-center justify-between gap-5 border-l-4 border-l-[var(--ll-teal)]"
-            >
-              <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ll-teal)] block mb-1">
-                  For Organizations &amp; Innovators
-                </span>
-                <h2 className="text-lg sm:text-xl font-bold text-[var(--ll-ink)] group-hover:text-[var(--ll-teal)] transition-colors">
-                  Explore AI research, branding &amp; strategy
-                </h2>
-                <p className="text-sm text-[var(--ll-muted)] mt-1">
-                  Applied AI, multimedia production &amp; digital growth under one roof.
-                </p>
-              </div>
-              <span className="size-10 rounded-lg bg-[var(--ll-mist)] text-[var(--ll-teal)] flex items-center justify-center shrink-0 font-bold group-hover:translate-x-0.5 transition-transform">
-                →
-              </span>
+          <div className="text-center mb-12">
+            <h2 className="text-4xl sm:text-5xl lg:text-[60px] font-bold tracking-[-0.03em] leading-[1.08]">
+              Selected work{" "}
+              <sup className="text-lg sm:text-2xl text-[#919191] font-medium ml-1">
+                ({String(allProjects.length).padStart(2, "0")})
+              </sup>
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-7">
+            {selectedWork.map((project, idx) => (
+              <ProjectCardView
+                key={project.id || project.slug}
+                project={project}
+                href={`/portfolio/${project.slug}`}
+                index={idx}
+              />
+            ))}
+          </div>
+
+          <div className="flex justify-center mt-12">
+            <Link href="/portfolio" className="btn btn-outline">
+              View all projects <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 3. Four Core Services */}
+      {/* ── ( + 03 ) DIGITAL SERVICES (Dark Textured #171414) ──────────── */}
       {homepageData.value_props.enable && (
-        <section className="section">
+        <section className="section hp-grain-band">
           <div className="container">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-              <div className="max-w-2xl">
-                <span className="ll-eyebrow mb-3">Our Specialisations</span>
-                <h2
-                  className="text-3xl lg:text-4xl font-bold hasHighlight mb-3"
-                  dangerouslySetInnerHTML={{
-                    __html: homepageData.value_props.title,
-                  }}
-                />
-                <p className="text-[var(--ll-body)]">
-                  {homepageData.value_props.content}
-                </p>
-              </div>
-              <Link href="/services" className="btn btn-outline btn-sm shrink-0">
-                All Services →
-              </Link>
+            <SectionIndex label="Digital Services" index="03" dark />
+
+            <div className="text-center max-w-3xl mx-auto mb-14">
+              <h2 className="text-4xl sm:text-5xl lg:text-[60px] font-bold leading-[1.08] tracking-[-0.03em]">
+                All-in-One{" "}
+                <span className="hp-two-tone-muted block sm:inline">
+                  Creative Solutions
+                </span>
+              </h2>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {homepageData.value_props.items.map((item, idx) => (
-                <div
-                  key={item.title}
+            <div className="grid md:grid-cols-2 gap-6">
+              {homepageData.value_props.items.map((service, idx) => (
+                <article
+                  key={service.title}
                   data-reveal
-                  className="ll-card ll-card-hover p-6 flex flex-col justify-between relative overflow-hidden"
+                  className="hp-dark-card p-8 sm:p-10 flex flex-col justify-between min-h-80 group hover:border-[#F12602]/60 transition-colors"
                 >
-                  <div
-                    className={`h-1 w-full absolute top-0 left-0 ${
-                      idx % 2 === 0
-                        ? "bg-[var(--ll-orange)]"
-                        : "bg-[var(--ll-teal)]"
-                    }`}
-                  />
                   <div>
-                    <div className="size-11 rounded-lg bg-[var(--ll-mist)] border border-[var(--ll-border)] flex items-center justify-center mb-5">
-                      <DynamicIcon
-                        icon={SERVICE_ICONS[idx] ?? "FaCode"}
-                        className={`size-5 ${
-                          idx % 2 === 0
-                            ? "text-[var(--ll-orange)]"
-                            : "text-[var(--ll-teal)]"
-                        }`}
-                      />
+                    <div className="flex items-center justify-between text-xs mb-8">
+                      <span className="text-[#F12602] font-bold text-sm">
+                        //
+                      </span>
+                      <span className="text-[#919191] tabular-nums">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
                     </div>
-                    <h3 className="text-lg font-bold text-[var(--ll-ink)] mb-4 leading-snug">
-                      {item.title}
+
+                    <h3 className="text-2xl sm:text-3xl font-bold text-white mb-6">
+                      {service.title}
                     </h3>
-                    <ul className="space-y-2 mb-6">
-                      {item.list?.map((point) => (
+
+                    <ul className="space-y-3 mb-8">
+                      {(service.list ?? []).map((item) => (
                         <li
-                          key={point}
-                          className="text-sm text-[var(--ll-body)] flex items-start gap-2"
+                          key={item}
+                          className="flex items-center gap-3 text-sm sm:text-[15px] text-[#C9C9C9]"
                         >
-                          <span className="text-[var(--ll-teal)] mt-0.5">•</span>
-                          <span>{point}</span>
+                          <span className="text-[#F12602] text-xs" aria-hidden="true">
+                            ⚡
+                          </span>
+                          <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-                  <Link
-                    href={SERVICE_PATHS[idx] ?? "/services"}
-                    className="text-xs font-semibold text-[var(--ll-ink)] hover:text-[var(--ll-orange)] inline-flex items-center gap-1 pt-4 border-t border-[var(--ll-border)] transition-colors"
-                  >
-                    Explore discipline →
-                  </Link>
-                </div>
+
+                  <div className="flex items-center justify-between pt-5 border-t border-white/10">
+                    {/* Minimal geometric dot/line motif */}
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                      <span className="size-2 rounded-full bg-[#F12602]" />
+                      <span className="w-8 h-[2px] bg-white/20" />
+                      <span className="size-1.5 rounded-full bg-white/30" />
+                    </div>
+                    <Link
+                      href={SERVICE_PATHS[idx] ?? "/services"}
+                      className="text-xs font-semibold uppercase tracking-wider text-white group-hover:text-[#F12602] transition-colors"
+                    >
+                      Explore ↗
+                    </Link>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* 4. Clients & Collaborators */}
-      <BrandsCarousel />
+      {/* ── ( + 04 ) STANDARDS & RESEARCH (Light #F4F4F4) ──────────────── */}
+      {principlesData.enable && (
+        <section className="section hp-light-band">
+          <div className="container">
+            <SectionIndex label="Standards & Research" index="04" />
 
-      {/* 5. Featured Portfolio (Dynamic ISR) */}
-      <section className="section">
-        <div className="container">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <span className="ll-eyebrow mb-3">Featured Work</span>
-              <h2 className="text-3xl lg:text-4xl font-bold hasHighlight mb-3">
-                Featured <strong>Portfolio</strong>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+              <h2 className="text-4xl sm:text-5xl lg:text-[60px] font-bold leading-[1.08] tracking-[-0.03em] max-w-2xl">
+                Built on clarity{" "}
+                <span className="hp-two-tone-muted">and real craft</span>
               </h2>
-              <p className="text-[var(--ll-body)]">
-                Selected websites, platforms and published AI research delivered
-                with clients and organizations across Nepal and Australia.
-              </p>
-            </div>
-            <Link href="/portfolio" className="btn btn-primary btn-sm shrink-0">
-              View All Projects →
-            </Link>
-          </div>
-
-          {featuredProjects.length > 0 ? (
-            <div className="grid gap-6">
-              {featuredProjects.map((project) => (
-                <ProjectCardView
-                  key={project.id || project.slug}
-                  project={project}
-                  href={`/portfolio/${project.slug}`}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="ll-card p-10 text-center text-[var(--ll-muted)]">
-              Featured projects will appear here once published.
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 6. Light-Orange Credibility & IEEE Research Highlight Band */}
-      {homepageData.single_testimonial.enable && (
-        <section className="section ll-navy-band border-y relative overflow-hidden">
-          <DotWavePattern className="absolute right-0 top-0 w-[400px] opacity-65" />
-          <div className="container relative z-10">
-            <div className="grid lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-                {homepageData.single_testimonial.stats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="ll-band-panel rounded-xl p-6"
-                  >
-                    <div className="font-secondary font-bold text-3xl lg:text-4xl ll-band-accent">
-                      {stat.value}
-                    </div>
-                    <p className="text-sm ll-band-body mt-1.5">{stat.label}</p>
+              <div className="hp-card px-6 py-4 inline-flex items-center gap-5 self-start lg:self-auto">
+                <div>
+                  <div className="font-secondary font-bold text-2xl text-[var(--hp-ink)]">
+                    8 Team
                   </div>
-                ))}
-                <div className="ll-band-panel rounded-xl p-6">
-                  <div className="font-secondary font-bold text-3xl lg:text-4xl ll-band-heading">
-                    2026
+                  <div className="text-xs text-[var(--hp-eyebrow)]">
+                    Multidisciplinary Studio
                   </div>
-                  <p className="text-sm ll-band-body mt-1.5">Established</p>
+                </div>
+                <span className="h-8 w-[1px] bg-[var(--hp-border)]" />
+                <div>
+                  <div className="font-secondary font-bold text-2xl text-[#F12602]">
+                    IEEE
+                  </div>
+                  <div className="text-xs text-[var(--hp-eyebrow)]">
+                    IC-CGU 2025
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {/* Leading Stat Card */}
+              <div className="hp-card p-8 flex flex-col justify-between">
+                <div className="flex -space-x-2">
+                  {["KT", "CT", "RS", "ST"].map((init) => (
+                    <span
+                      key={init}
+                      className="size-9 rounded-full bg-[#1B1717] text-white border-2 border-white text-[11px] font-bold inline-flex items-center justify-center"
+                    >
+                      {init}
+                    </span>
+                  ))}
+                  <span className="size-9 rounded-full bg-[#F12602] text-white border-2 border-white text-xs font-bold inline-flex items-center justify-center">
+                    8
+                  </span>
+                </div>
+                <div className="mt-10">
+                  <p className="text-xs uppercase tracking-[0.06em] text-[var(--hp-eyebrow)] mb-2">
+                    Reaching Across
+                  </p>
+                  <div className="font-secondary font-bold text-5xl text-[var(--hp-ink)]">
+                    5<span className="text-[#F12602]">+</span>
+                  </div>
+                  <p className="text-xs text-[var(--hp-body)] mt-1">
+                    Cities served in Nepal &amp; abroad
+                  </p>
                 </div>
               </div>
 
-              <div className="lg:col-span-7">
-                <div className="ll-band-panel rounded-2xl p-8 lg:p-10">
-                  <span className="inline-block px-3 py-1 rounded ll-band-pill text-xs font-semibold mb-5">
-                    {homepageData.single_testimonial.testimonial.badge}
-                  </span>
-                  <p className="text-lg sm:text-xl ll-band-heading leading-relaxed font-medium mb-6">
-                    {homepageData.single_testimonial.testimonial.quote}
-                  </p>
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t ll-band-divider">
+              {principlesData.testimonials.slice(0, 3).map((item) => (
+                <div
+                  key={item.name}
+                  className="hp-card p-7 flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="font-secondary font-bold text-4xl text-[#F12602] leading-none block mb-4">
+                      “
+                    </span>
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--hp-ink)] font-medium">
+                      {item.content}
+                    </p>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-[var(--hp-border)] flex items-center justify-between gap-2">
                     <div>
-                      <div className="ll-band-heading font-bold">
-                        {homepageData.single_testimonial.testimonial.name}
-                      </div>
-                      <div className="text-xs ll-band-muted">
-                        {homepageData.single_testimonial.testimonial.company}
-                      </div>
+                      <p className="font-bold text-sm text-[var(--hp-ink)]">
+                        {item.name}
+                      </p>
+                      <p className="text-xs text-[var(--hp-eyebrow)]">
+                        {item.designation}
+                      </p>
                     </div>
-                    {homepageData.single_testimonial.testimonial.link && (
+                    {item.link && (
                       <Link
-                        href={homepageData.single_testimonial.testimonial.link}
-                        className="btn btn-primary btn-sm"
+                        href={item.link}
+                        className="text-xs font-semibold text-[#F12602] hover:underline shrink-0"
                       >
-                        {homepageData.single_testimonial.testimonial.link_label ??
-                          "Read Summary"}
+                        Read ↗
                       </Link>
                     )}
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* 7. Challenges + 5-Step Approach */}
-      <BusinessNeeds />
+      {/* ── ( + 05 ) PRICING (Light #F4F4F4) ───────────────────────────── */}
+      <section className="section hp-light-band pt-4">
+        <div className="container">
+          <SectionIndex label="Pricing" index="05" />
 
-      {/* 8. Multidisciplinary Advantage */}
-      <ComparisonRow />
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-4xl sm:text-5xl lg:text-[60px] font-bold leading-[1.08] tracking-[-0.03em]">
+              Scalable plans for{" "}
+              <span className="hp-two-tone-muted">growing brands</span>
+            </h2>
+          </div>
 
-      {/* 9. Our Story */}
-      <OurStory />
+          <HaptoPricingSplit data={pricingData} />
+        </div>
+      </section>
 
-      {/* 10. Capabilities Strip */}
-      {homepageData.integrations.enable && (
-        <section className="section pt-6">
-          <div className="container">
-            <div className="ll-card p-8 lg:p-10">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-                <div>
-                  <span className="ll-eyebrow mb-2">Capabilities Stack</span>
-                  <h2
-                    className="text-2xl lg:text-3xl font-bold hasHighlight"
-                    dangerouslySetInnerHTML={{
-                      __html: homepageData.integrations.title,
-                    }}
-                  />
+      {/* ── ( + 06 ) OUR APPROACH (Dark #1B1717 w/ 4 White Floating Cards) ─ */}
+      <section className="section hp-dark-band relative overflow-hidden">
+        <img
+          src="/images/hapto-approach-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[#1B1717]/72"
+        />
+        <div className="container relative z-10">
+          <SectionIndex label="Our Approach" index="06" dark />
+
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <h2 className="text-4xl sm:text-5xl lg:text-[60px] font-bold leading-[1.08] tracking-[-0.03em]">
+              We don&apos;t guess.{" "}
+              <span className="hp-two-tone-muted block sm:inline">
+                We build with intent
+              </span>
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {approachCards.map((step, idx) => (
+              <div
+                key={step.number}
+                data-reveal
+                className="bg-white rounded-2xl p-7 flex flex-col justify-between min-h-60"
+              >
+                <div className="flex items-center justify-between mb-6">
+                  <span className="size-11 rounded-xl bg-[#F12602]/10 text-[#F12602] inline-flex items-center justify-center">
+                    <DynamicIcon
+                      icon={APPROACH_ICONS[idx] ?? "FaCode"}
+                      className="size-5"
+                    />
+                  </span>
+                  <span className="text-xs font-semibold text-[#919191] tabular-nums">
+                    {step.number}
+                  </span>
                 </div>
-                <Link href="/integrations" className="btn btn-outline btn-sm shrink-0">
-                  Full Stack →
-                </Link>
+                <div>
+                  <h3 className="text-xl font-bold text-[#1B1717] mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-[#505050] leading-relaxed">
+                    {step.content}
+                  </p>
+                </div>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-                {homepageData.integrations.items.map((item) => (
-                  <div
-                    key={item.alt}
-                    className="rounded-lg bg-[var(--ll-mist)] border border-[var(--ll-border)] py-5 px-2 flex flex-col items-center justify-center gap-2 hover:border-[var(--ll-teal)] transition-colors"
-                  >
-                    {item.icon && (
-                      <DynamicIcon
-                        icon={item.icon}
-                        className="size-5 text-[var(--ll-teal)]"
-                      />
-                    )}
-                    <span className="text-xs font-semibold text-[var(--ll-ink)] text-center">
-                      {item.label ?? item.alt}
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── ( + 07 ) FAQ (Light #F4F4F4) ───────────────────────────────── */}
+      <FaqSection showIndex />
+
+      {/* ── ( + 08 ) GET IN TOUCH (Dark #1B1717 / #1D1D1D Split) ───────── */}
+      <section className="section hp-dark-band" id="get-in-touch">
+        <div className="container">
+          <SectionIndex label="Get In Touch" index="08" dark />
+
+          <div className="grid lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 space-y-8">
+              <div>
+                <h2 className="text-4xl sm:text-5xl font-bold leading-[1.08] text-[#E2E2E2] mb-4">
+                  Have an idea?{" "}
+                  <span className="hp-two-tone-muted">Let&apos;s build it.</span>
+                </h2>
+                <p className="text-[#919191] text-base leading-relaxed">
+                  Share your goals for a new website, software platform, AI
+                  solution or creative project.
+                </p>
+              </div>
+
+              <div className="space-y-5">
+                <a
+                  href={`mailto:${config.params.footer_email}`}
+                  className="flex items-start gap-4 group"
+                >
+                  <span className="size-12 rounded-xl bg-[#F12602] text-white inline-flex items-center justify-center shrink-0 font-bold">
+                    ✉
+                  </span>
+                  <div>
+                    <span className="text-xs uppercase tracking-[0.06em] text-[#919191] block">
+                      Project Inquiry
+                    </span>
+                    <span className="text-lg font-bold text-white group-hover:text-[#F12602] transition-colors">
+                      {config.params.footer_email}
                     </span>
                   </div>
-                ))}
+                </a>
+
+                <a
+                  href={`tel:${config.params.footer_phone.replace(/\s+/g, "")}`}
+                  className="flex items-start gap-4 group"
+                >
+                  <span className="size-12 rounded-xl bg-[#F12602] text-white inline-flex items-center justify-center shrink-0 font-bold">
+                    ☎
+                  </span>
+                  <div>
+                    <span className="text-xs uppercase tracking-[0.06em] text-[#919191] block">
+                      Phone
+                    </span>
+                    <span className="text-lg font-bold text-white group-hover:text-[#F12602] transition-colors">
+                      {config.params.footer_phone}
+                    </span>
+                  </div>
+                </a>
+
+                <div className="flex items-start gap-4">
+                  <span className="size-12 rounded-xl bg-[#1D1D1D] border border-white/15 text-[#F12602] inline-flex items-center justify-center shrink-0 font-bold">
+                    ◎
+                  </span>
+                  <div>
+                    <span className="text-xs uppercase tracking-[0.06em] text-[#919191] block">
+                      Office
+                    </span>
+                    <span className="text-base font-medium text-[#E2E2E2]">
+                      {config.params.office_address}
+                    </span>
+                    <span className="block text-xs text-[#919191] mt-0.5">
+                      {config.params.working_hours}
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
+
+            <div className="lg:col-span-7 bg-[#1D1D1D] border border-white/10 rounded-2xl p-7 sm:p-10 lg:p-12">
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#E2E2E2] mb-8">
+                Let&apos;s start{" "}
+                <span className="hp-two-tone-muted">the conversation</span>
+              </h3>
+              <Suspense
+                fallback={
+                  <div className="py-12 text-center text-[#919191] text-sm">
+                    Loading inquiry form…
+                  </div>
+                }
+              >
+                <ContactForm
+                  directEmail={config.params.footer_email}
+                  variant="dark"
+                />
+              </Suspense>
+            </div>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
-      {/* 11. Project Inquiry Navy Split Band */}
-      {homepageData.lead_generation.enable && (
-        <LeadGeneration leadGeneration={homepageData.lead_generation} />
-      )}
-
-      {/* 12. Pricing Preview */}
-      {homepageData.pricing.enable && (
-        <PricingSection
-          data={pricingData}
-          title={homepageData.pricing.title}
-          content={homepageData.pricing.content}
-        />
-      )}
-
-      {/* 13. Principles & Research */}
-      <TestimonialSection />
-
-      {/* 14. FAQ */}
-      <FaqSection />
-
-      {/* 15. Final Corporate CTA */}
       <CallToAction />
     </>
   );

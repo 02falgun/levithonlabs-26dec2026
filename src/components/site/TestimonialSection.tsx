@@ -9,56 +9,49 @@ export default function TestimonialSection() {
   if (!data.enable) return null;
 
   return (
-    <section className="section ll-mist-band border-y border-[var(--ll-border)]">
+    <section className="section hp-light-band">
       <div className="container">
         <div className="max-w-2xl mb-12">
-          <span className="ll-eyebrow mb-3">Standards & Research</span>
+          <span className="ll-eyebrow mb-3">Standards &amp; Research</span>
           <h2
-            className="text-3xl lg:text-4xl font-bold hasHighlight mb-3"
+            className="text-3xl lg:text-5xl font-bold hasHighlight-muted mb-3"
             dangerouslySetInnerHTML={{ __html: data.title }}
           />
           {data.subtitle && (
-            <p className="text-[var(--ll-body)]">{data.subtitle}</p>
+            <p className="text-[var(--hp-body)]">{data.subtitle}</p>
           )}
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {data.testimonials.map((item, idx) => (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {data.testimonials.map((item) => (
             <div
               key={item.name}
               data-reveal
-              className="ll-card ll-card-hover p-7 flex flex-col justify-between relative overflow-hidden"
+              className="hp-card p-8 flex flex-col justify-between"
             >
-              <div
-                className={`h-1 w-full absolute top-0 left-0 ${
-                  idx === 1 ? "bg-[var(--ll-orange)]" : "bg-[var(--ll-teal)]"
-                }`}
-              />
               <div>
-                {item.badge && (
-                  <span className="inline-block px-3 py-1 rounded-md bg-[var(--ll-mist)] border border-[var(--ll-border)] text-[var(--ll-teal)] text-xs font-semibold mb-5">
-                    {item.badge}
-                  </span>
-                )}
-                <p className="text-[var(--ll-body)] text-[15px] leading-relaxed">
+                <span className="font-secondary font-bold text-4xl text-[#F12602] leading-none block mb-4">
+                  “
+                </span>
+                <p className="text-[var(--hp-ink)] text-[15px] leading-relaxed font-medium">
                   {item.content}
                 </p>
               </div>
-              <div className="mt-7 pt-5 border-t border-[var(--ll-border)] flex items-center justify-between gap-4">
+              <div className="mt-7 pt-5 border-t border-[var(--hp-border)] flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-[var(--ll-ink)] font-bold text-sm">
+                  <p className="text-[var(--hp-ink)] font-bold text-sm">
                     {item.name}
                   </p>
-                  <p className="text-[var(--ll-muted)] text-xs mt-0.5">
+                  <p className="text-[var(--hp-eyebrow)] text-xs mt-0.5">
                     {item.designation}
                   </p>
                 </div>
                 {item.link && (
                   <Link
                     href={item.link}
-                    className="text-xs font-semibold text-[var(--ll-orange)] hover:underline shrink-0"
+                    className="text-xs font-semibold text-[#F12602] hover:underline shrink-0"
                   >
-                    {item.link_label ?? "Read →"}
+                    {item.link_label ?? "Read ↗"}
                   </Link>
                 )}
               </div>

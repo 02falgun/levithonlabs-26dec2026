@@ -5,11 +5,16 @@ import { useState } from "react";
 export default function Accordion({
   title,
   content,
+  index,
+  defaultOpen = false,
 }: {
   title: string;
   content: string;
+  index?: number;
+  defaultOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
+  const label = index !== undefined ? `/ ${String(index + 1).padStart(2, "0")}` : null;
 
   return (
     <div className={`accordion ${open ? "active" : ""}`}>
@@ -19,25 +24,27 @@ export default function Accordion({
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        <span>{title}</span>
-        <svg className="accordion-icon shrink-0" viewBox="0 0 12 12" fill="none">
-          <path
-            className="accordion-icon-vertical-line"
-            d="M6 1V11"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M1 6H11"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
+        <div className="flex items-baseline gap-4 min-w-0">
+          {label && (
+            <span className="text-xs font-medium text-[#919191] tabular-nums shrink-0">
+              {label}
+            </span>
+          )}
+          <span className="leading-snug">{title}</span>
+        </div>
+        <span className="accordion-icon inline-flex items-center justify-center shrink-0">
+          <svg className="size-3.5" viewBox="0 0 12 12" fill="none">
+            <path
+              d="M6 1V11M1 6H11"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+          </svg>
+        </span>
       </button>
       <div className="accordion-content">
-        <p>{content}</p>
+        <p className="text-[15px] leading-relaxed text-[var(--hp-body)]">{content}</p>
       </div>
     </div>
   );

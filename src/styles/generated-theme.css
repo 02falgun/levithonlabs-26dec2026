@@ -6,22 +6,22 @@
 
 @theme {
   /* === Colors === */
-  --color-primary: #F28430;
-  --color-primary-light: #E06B1F;
-  --color-secondary: #DC2626;
-  --color-navy: #1F1915;
-  --color-teal: #D96B27;
-  --color-body: #FFFFFF;
-  --color-border: #F3E1D3;
+  --color-primary: #F12602;
+  --color-primary-light: #D92000;
+  --color-secondary: #1B1717;
+  --color-navy: #1B1717;
+  --color-teal: #505050;
+  --color-body: #F4F4F4;
+  --color-border: rgba(27, 23, 23, 0.1);
   --color-light: #FFFFFF;
-  --color-dark: #FFF7F0;
-  --color-text: #4A4139;
-  --color-text-dark: #75685D;
-  --color-text-light: #1F1915;
+  --color-dark: #1B1717;
+  --color-text: #505050;
+  --color-text-dark: #6C6C6C;
+  --color-text-light: #1B1717;
 
   /* === Font Families === */
-  --font-primary: Inter Tight, sans-serif;
-  --font-secondary: Urbanist, sans-serif;
+  --font-primary: Inter, sans-serif;
+  --font-secondary: Plus Jakarta Sans, sans-serif;
 
   /* === Font Sizes === */
   --text-base: 16px;

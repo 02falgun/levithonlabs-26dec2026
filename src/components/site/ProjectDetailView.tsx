@@ -49,12 +49,13 @@ export default async function ProjectDetailView({ slug }: { slug: string }) {
                 View All Projects →
               </Link>
             </div>
-            <div className="grid gap-6">
-              {relatedProjects.map((rel) => (
+            <div className="grid md:grid-cols-2 gap-7">
+              {relatedProjects.map((rel, idx) => (
                 <ProjectCardView
                   key={rel.id || rel.slug}
                   project={rel}
                   href={`/portfolio/${rel.slug}`}
+                  index={idx}
                 />
               ))}
             </div>

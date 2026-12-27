@@ -1,27 +1,26 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter_Tight, Urbanist } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import config from "@/config/config.json";
 import "./globals.css";
 
-const interTight = Inter_Tight({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-primary",
   display: "swap",
 });
 
-const urbanist = Urbanist({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["500", "700"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-secondary",
   display: "swap",
 });
 
 const baseUrl = config.site.base_url.replace(/\/$/, "");
 
-// Light mode is default (inspired by clean corporate tech aesthetic);
-// user preference persists across sessions with zero flash.
+// Default light mode matches Hapto's alternating #F4F4F4 light canvas + #1B1717 dark bands + #F12602 accents.
 const themeInitScript = `
 (function () {
   try {
@@ -73,7 +72,7 @@ export default function RootLayout({
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${interTight.variable} ${urbanist.variable}`}
+      className={`${inter.variable} ${plusJakartaSans.variable}`}
     >
       <body>
         <Script id="levithon-theme-init" strategy="beforeInteractive">

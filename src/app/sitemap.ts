@@ -2,8 +2,6 @@ import type { MetadataRoute } from "next";
 import config from "@/config/config.json";
 import { getPublishedProjects } from "@/lib/projects";
 
-export const revalidate = 3600;
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = config.site.base_url.replace(/\/$/, "");
   const staticRoutes = [

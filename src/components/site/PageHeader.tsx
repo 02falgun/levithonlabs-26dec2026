@@ -1,5 +1,5 @@
 import Link from "next/link";
-import DotWavePattern from "./DotWavePattern";
+import SectionIndex from "./SectionIndex";
 
 export default function PageHeader({
   title,
@@ -11,31 +11,30 @@ export default function PageHeader({
   eyebrow?: string;
 }) {
   return (
-    <section className="ll-navy-band relative overflow-hidden border-b pt-32 pb-16 lg:pt-36 lg:pb-20">
-      <DotWavePattern className="absolute right-0 bottom-0 w-96 lg:w-[460px] opacity-85" />
-      <div className="container relative z-10">
-        <div className="max-w-3xl">
-          <div className="flex items-center gap-2 text-xs ll-band-muted mb-5">
-            <Link href="/" className="hover:text-[var(--ll-orange)] transition-colors">
+    <section className="hp-dark-band pt-32 pb-16 lg:pt-36 lg:pb-24 border-b border-white/10">
+      <div className="container">
+        <SectionIndex label={eyebrow ?? "Levithon Labs"} index="01" dark />
+        <div className="max-w-4xl">
+          <div className="flex items-center gap-2 text-xs text-[#919191] mb-5">
+            <Link href="/" className="hover:text-[#F12602] transition-colors">
               Home
             </Link>
             <span>/</span>
-            <span className="ll-band-accent font-semibold">
-              {eyebrow ?? "Levithon Labs"}
+            <span className="text-[#E2E2E2] font-medium">
+              {eyebrow ?? "Page"}
             </span>
           </div>
           <h1
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold ll-band-heading leading-[1.12] mb-5 hasHighlight"
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#E2E2E2] leading-[1.08] tracking-[-0.03em] mb-5 hasHighlight-muted"
             dangerouslySetInnerHTML={{ __html: title }}
           />
           {subtitle && (
-            <p className="text-base sm:text-lg ll-band-body leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-xl text-[#919191] leading-relaxed max-w-2xl">
               {subtitle}
             </p>
           )}
         </div>
       </div>
-      <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-linear-to-r from-[#F28430] via-[#FDBA74] to-transparent" />
     </section>
   );
 }

@@ -320,7 +320,7 @@ export interface LegalPageData {
   description?: string;
 }
 
-// ─── Dynamic Portfolio Types (Supabase) ──────────────────────────────────────
+// ─── Static Portfolio Types ──────────────────────────────────────────────────
 export type ProjectStatus = "draft" | "published";
 
 export interface ProjectMetric {

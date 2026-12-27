@@ -1,9 +1,8 @@
 "use client";
 
 import React from "react";
-import { sanitizeUrl, splitParagraphs } from "@/lib/supabase";
+import { sanitizeUrl, splitParagraphs } from "@/lib/utils";
 import type { Project } from "@/types";
-import DotWavePattern from "@/components/site/DotWavePattern";
 
 export interface ProjectDetailContentProps {
   project: Project;
@@ -49,29 +48,29 @@ export default function ProjectDetailContent({
 
   return (
     <div className="w-full">
-      {/* Adaptive Light-Orange Project Header */}
-      <section className="ll-navy-band relative overflow-hidden border-b pt-32 pb-20 lg:pt-36 lg:pb-24">
-        <DotWavePattern className="absolute right-0 bottom-0 w-96 lg:w-[460px] opacity-85" />
-        <div className="container relative z-10">
+      {/* Hapto Dark Project Header */}
+      <section className="hp-dark-band pt-32 pb-20 lg:pt-36 lg:pb-24 border-b border-white/10">
+        <div className="container">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded ll-band-pill text-xs font-semibold uppercase tracking-wider mb-5">
+            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.06em] text-[#919191] mb-6">
+              <span className="text-[#F12602] font-bold">///</span>
               <span>{project.category || "Portfolio"}</span>
               {project.completion_date && (
                 <>
-                  <span className="opacity-50">•</span>
-                  <span className="ll-band-heading">{project.completion_date}</span>
+                  <span>·</span>
+                  <span className="text-[#E2E2E2]">{project.completion_date}</span>
                 </>
               )}
             </div>
             <h1
               className={`${
-                isMobilePreview ? "text-3xl" : "text-3xl sm:text-4xl lg:text-5xl"
-              } font-bold ll-band-heading leading-[1.1] mb-5`}
+                isMobilePreview ? "text-3xl" : "text-4xl sm:text-5xl lg:text-6xl"
+              } font-bold text-[#E2E2E2] leading-[1.06] tracking-[-0.03em] mb-6`}
             >
               {project.title || "Untitled Project"}
             </h1>
             {project.short_description && (
-              <p className="ll-band-body text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+              <p className="text-[#919191] text-base sm:text-xl leading-relaxed mb-8 max-w-2xl">
                 {project.short_description}
               </p>
             )}
@@ -114,7 +113,6 @@ export default function ProjectDetailContent({
             )}
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-linear-to-r from-[#F28430] via-[#FDBA74] to-transparent" />
       </section>
 
       {/* Overlapping Info Cards */}

@@ -5,7 +5,6 @@ const ROOT = process.cwd();
 const IGNORED_DIRS = new Set([
   ".git",
   ".next",
-  ".astro",
   "node_modules",
   "out",
   "dist",
@@ -43,7 +42,7 @@ const SECRET_PATTERNS = [
   { name: "Stripe live/test secret", regex: /\bsk_(?:live|test)_[A-Za-z0-9]{16,}\b/ },
   { name: "Resend API key", regex: /\bre_[A-Za-z0-9]{20,}\b/ },
   { name: "Google API key", regex: /\bAIza[0-9A-Za-z_-]{35}\b/ },
-  { name: "JWT / Supabase service key", regex: /\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}\b/ },
+  { name: "JWT token", regex: /\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}\b/ },
   { name: "Slack webhook URL", regex: /https:\/\/hooks\.slack\.com\/services\/T[A-Z0-9]+\/B[A-Z0-9]+\/[A-Za-z0-9]+/ },
   {
     name: "NEXT_PUBLIC_ privileged key",

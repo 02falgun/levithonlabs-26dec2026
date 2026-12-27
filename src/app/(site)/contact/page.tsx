@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import DynamicIcon from "@/components/helpers/DynamicIcon";
-import CallToAction from "@/components/site/CallToAction";
 import ContactForm from "@/components/site/ContactForm";
 import FaqSection from "@/components/site/FaqSection";
 import PageHeader from "@/components/site/PageHeader";
@@ -27,32 +26,26 @@ export default function ContactPage() {
         subtitle={data.page_header.subtitle}
       />
 
-      <section id="contact-details" className="section">
+      <section id="contact-details" className="section hp-light-band">
         <div className="container">
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-4">
               {data.contact_info.enable &&
-                data.contact_info.items.map((item, idx) => {
+                data.contact_info.items.map((item) => {
                   const inner = (
                     <>
-                      <div
-                        className={`size-12 rounded-lg flex items-center justify-center shrink-0 ${
-                          idx === 0
-                            ? "bg-[var(--ll-orange-soft)] text-[var(--ll-orange)]"
-                            : "bg-[var(--ll-mist)] text-[var(--ll-teal)] border border-[var(--ll-border)]"
-                        }`}
-                      >
+                      <div className="size-12 rounded-xl bg-[#F12602] text-white flex items-center justify-center shrink-0">
                         <DynamicIcon icon={item.icon ?? ""} className="size-5" />
                       </div>
                       <div>
-                        <h3 className="font-bold text-base text-[var(--ll-ink)] mb-1">
+                        <h3 className="font-bold text-base text-[var(--hp-ink)] mb-1">
                           {item.title}
                         </h3>
-                        <p className="text-[var(--ll-ink)] font-semibold">
+                        <p className="text-[var(--hp-ink)] font-semibold">
                           {item.detail}
                         </p>
                         {item.subdetail && (
-                          <p className="text-[var(--ll-muted)] text-xs mt-1">
+                          <p className="text-[var(--hp-eyebrow)] text-xs mt-1">
                             {item.subdetail}
                           </p>
                         )}
@@ -60,7 +53,7 @@ export default function ContactPage() {
                     </>
                   );
 
-                  const cls = "ll-card ll-card-hover p-6 flex items-start gap-4";
+                  const cls = "hp-card ll-card-hover p-6 flex items-start gap-4";
                   return item.link ? (
                     <a key={item.title} href={item.link} className={cls}>
                       {inner}
@@ -74,21 +67,22 @@ export default function ContactPage() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="ll-card p-7 sm:p-10 border-t-4 border-t-[var(--ll-orange)]">
-                <h2 className="text-2xl font-bold text-[var(--ll-ink)] mb-1">
-                  Start a Project Inquiry
+              <div className="bg-[#1D1D1D] border border-white/10 rounded-2xl p-7 sm:p-10 lg:p-12">
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#E2E2E2] mb-2">
+                  Let&apos;s start{" "}
+                  <span className="hp-two-tone-muted">the conversation</span>
                 </h2>
-                <p className="text-[var(--ll-muted)] text-sm mb-7">
+                <p className="text-[#919191] text-sm mb-8">
                   Tell us about your project, preferred service and timeline.
                 </p>
                 <Suspense
                   fallback={
-                    <div className="py-12 text-center text-[var(--ll-muted)] text-sm">
+                    <div className="py-12 text-center text-[#919191] text-sm">
                       Loading inquiry form…
                     </div>
                   }
                 >
-                  <ContactForm directEmail={directEmail} />
+                  <ContactForm directEmail={directEmail} variant="dark" />
                 </Suspense>
               </div>
             </div>
@@ -97,7 +91,6 @@ export default function ContactPage() {
       </section>
 
       <FaqSection />
-      <CallToAction />
     </>
   );
 }

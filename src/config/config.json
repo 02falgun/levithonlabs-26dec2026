@@ -2,20 +2,15 @@
   "site": {
     "title": "Levithon Labs",
     "base_url": "https://www.levithonlabs.com",
-    "base_path": "/",
-    "trailing_slash": false,
     "favicon": "/images/favicon.svg",
     "logo": "/images/logo.svg",
     "logo_width": "188",
-    "logo_height": "45",
-    "logo_text": "Levithon Labs"
+    "logo_height": "45"
   },
   "settings": {
     "sticky_header": true
   },
   "params": {
-    "contact_form_action": "/api/contact",
-    "checklist_form_action": "/api/contact",
     "apply_form_action": "mailto:info@levithonlabs.com",
     "copyright": "Copyright &copy; 2026 <strong>Levithonlabs Innovation Private Limited</strong>. All Rights Reserved.",
     "footer_tagline": "Technology lab and creative studio in Janakpurdham, Nepal — uniting software engineering, AI research, multimedia production and digital strategy.",
@@ -30,10 +25,6 @@
     "enable": true,
     "label": "Start a Project",
     "link": "/contact"
-  },
-  "google_tag_manager": {
-    "enable": false,
-    "gtm_id": "GTM-XXXXXX"
   },
   "metadata": {
     "meta_author": "Levithon Labs",

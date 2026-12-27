@@ -8,247 +8,174 @@ import config from "@/config/config.json";
 import menu from "@/config/menu.json";
 
 const SERVICE_LINKS = [
-  {
-    name: "Software & App Development",
-    desc: "Web platforms, mobile apps, SaaS & APIs",
-    url: "/services/software",
-  },
-  {
-    name: "AI Research & Technology",
-    desc: "LLMs, agents, RAG & computer vision",
-    url: "/services/ai",
-  },
-  {
-    name: "Multimedia Production",
-    desc: "Brand films, photography & visual identity",
-    url: "/services/multimedia",
-  },
-  {
-    name: "Digital Marketing & Strategy",
-    desc: "SEO, content engines & analytics",
-    url: "/services/strategy",
-  },
+  { name: "Software & App Development", url: "/services/software" },
+  { name: "AI Research & Technology", url: "/services/ai" },
+  { name: "Multimedia Production", url: "/services/multimedia" },
+  { name: "Digital Marketing & Strategy", url: "/services/strategy" },
 ];
 
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setMenuOpen(false);
-    setServicesOpen(false);
   }, [pathname]);
 
-  const { navigation_button, settings, site } = config;
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const { site, params } = config;
   const widthPx = site.logo_width.replace("px", "");
-  const heightPx = "38";
 
   return (
     <header
-      className={`ll-header z-50 w-full ${
-        settings.sticky_header ? "fixed top-0 left-0 right-0" : "relative"
+      className={`hp-header fixed top-0 left-0 right-0 z-50 w-full ${
+        scrolled || menuOpen ? "is-scrolled" : ""
       }`}
     >
-      {/* Top accent strip (warm light-orange brand line) */}
-      <div className="h-[3px] w-full bg-linear-to-r from-[#FDBA74] via-[#F28430] to-[#FDBA74]" />
-
       <div className="container">
         <nav
-          className="flex items-center justify-between h-[72px] gap-4"
+          className="flex items-center justify-between h-[84px] gap-6"
           aria-label="Primary navigation"
         >
-          {/* Adaptive Logo */}
+          {/* Left Logo (always dark-surface logo since hero & scrolled header are #1B1717/#1D1D1D) */}
           <Link href="/" className="inline-flex items-center shrink-0">
             <img
-              src="/images/logo-light.svg"
-              className="logo-for-light w-auto"
-              width={widthPx}
-              height={heightPx}
-              alt={site.title}
-              style={{ height: `${heightPx}px`, width: "auto" }}
-            />
-            <img
               src="/images/logo.svg"
-              className="logo-for-dark w-auto"
               width={widthPx}
-              height={heightPx}
+              height={36}
               alt={site.title}
-              style={{ height: `${heightPx}px`, width: "auto" }}
+              style={{ height: "36px", width: "auto" }}
             />
           </Link>
 
-          {/* Desktop Navigation */}
-          <ul className="hidden lg:flex items-center gap-1">
-            {menu.main.map((item) => {
-              const active =
-                item.url === "/"
-                  ? pathname === "/"
-                  : pathname === item.url || pathname.startsWith(`${item.url}/`);
-
-              if (item.url === "/services") {
-                return (
-                  <li
-                    key={item.url}
-                    className="relative"
-                    onMouseEnter={() => setServicesOpen(true)}
-                    onMouseLeave={() => setServicesOpen(false)}
-                  >
-                    <Link
-                      href={item.url}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[15px] font-medium transition-colors ${
-                        active
-                          ? "text-[var(--ll-orange)]"
-                          : "text-[var(--ll-ink)] hover:text-[var(--ll-teal)]"
-                      }`}
-                    >
-                      {item.name}
-                      <svg
-                        className={`size-3.5 transition-transform duration-150 ${
-                          servicesOpen ? "rotate-180" : ""
-                        }`}
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                    </Link>
-
-                    {servicesOpen && (
-                      <div className="absolute left-0 top-full pt-2 w-80 z-50">
-                        <div className="ll-card p-2 shadow-xl">
-                          {SERVICE_LINKS.map((s) => (
-                            <Link
-                              key={s.url}
-                              href={s.url}
-                              className="block rounded-lg px-3.5 py-2.5 hover:bg-[var(--ll-mist)] transition-colors group"
-                            >
-                              <div className="text-sm font-semibold text-[var(--ll-ink)] group-hover:text-[var(--ll-teal)]">
-                                {s.name}
-                              </div>
-                              <div className="text-xs text-[var(--ll-muted)] mt-0.5">
-                                {s.desc}
-                              </div>
-                            </Link>
-                          ))}
-                          <div className="mt-1 pt-2 border-t border-[var(--ll-border)] px-3.5 pb-1">
-                            <Link
-                              href="/services"
-                              className="text-xs font-semibold text-[var(--ll-orange)] hover:underline"
-                            >
-                              View all services →
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </li>
-                );
-              }
-
-              return (
-                <li key={item.url}>
-                  <Link
-                    href={item.url}
-                    className={`inline-block px-3.5 py-2 rounded-lg text-[15px] font-medium transition-colors ${
-                      active
-                        ? "text-[var(--ll-orange)]"
-                        : "text-[var(--ll-ink)] hover:text-[var(--ll-teal)]"
-                    }`}
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-
-          {/* Desktop Right Utilities */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <ThemeToggle />
-            {navigation_button.enable && (
-              <Link
-                href={navigation_button.link}
-                className="btn btn-primary btn-sm px-5 py-2.5"
+          {/* Middle Availability & Studio Info (matches Hapto scrolled header) */}
+          <div
+            className={`hidden lg:flex items-center gap-12 text-xs transition-opacity duration-200 ${
+              scrolled || menuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+            }`}
+          >
+            <div>
+              <div className="flex items-center gap-2 text-[#E2E2E2] font-medium">
+                <span className="size-2 rounded-full bg-[#FACC15]" aria-hidden="true" />
+                <span>Available for new project</span>
+              </div>
+              <a
+                href={`mailto:${params.footer_email}`}
+                className="text-[#919191] hover:text-[#F12602] transition-colors mt-0.5 block"
               >
-                {navigation_button.label}
-              </Link>
-            )}
+                {params.footer_email}
+              </a>
+            </div>
+            <div>
+              <div className="text-[#E2E2E2] font-medium">
+                Janakpurdham, Nepal
+              </div>
+              <div className="text-[#919191] mt-0.5">
+                Sun – Fri, 9:30 AM – 6:30 PM NPT
+              </div>
+            </div>
           </div>
 
-          {/* Mobile Controls */}
-          <div className="flex lg:hidden items-center gap-2">
-            <ThemeToggle />
+          {/* Right Controls: Theme toggle + minimal 2-line hamburger */}
+          <div className="flex items-center gap-3 shrink-0">
+            <ThemeToggle className="border-white/15 bg-white/5 text-[#E2E2E2] hover:border-[#F12602] hover:text-[#F12602]" />
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className="inline-flex items-center justify-center size-10 rounded-lg border border-[var(--ll-border)] bg-[var(--ll-mist)] text-[var(--ll-ink)] cursor-pointer"
+              className="inline-flex flex-col items-end justify-center gap-1.5 size-10 cursor-pointer group"
             >
               {menuOpen ? (
-                <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg className="size-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                   <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" />
                 </svg>
               ) : (
-                <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-                </svg>
+                <>
+                  <span className="block h-[2px] w-7 bg-white group-hover:bg-[#F12602] transition-colors" />
+                  <span className="block h-[2px] w-5 bg-white group-hover:w-7 group-hover:bg-[#F12602] transition-all" />
+                </>
               )}
             </button>
           </div>
         </nav>
       </div>
 
-      {/* Mobile Dropdown Drawer */}
+      {/* Full-width Hapto Dark Navigation Drawer */}
       {menuOpen && (
-        <div className="lg:hidden border-t border-[var(--ll-border)] bg-[var(--ll-surface)] shadow-xl">
-          <div className="container py-5 space-y-1">
-            {menu.main.map((item) => {
-              const active =
-                item.url === "/"
-                  ? pathname === "/"
-                  : pathname === item.url || pathname.startsWith(`${item.url}/`);
-              return (
-                <Link
-                  key={item.url}
-                  href={item.url}
-                  className={`block px-3 py-2.5 rounded-lg text-base font-medium ${
-                    active
-                      ? "bg-[var(--ll-mist)] text-[var(--ll-orange)]"
-                      : "text-[var(--ll-ink)] hover:bg-[var(--ll-mist)]"
-                  }`}
-                >
-                  {item.name}
-                </Link>
-              );
-            })}
-            <div className="pl-3 pt-1 pb-2 space-y-1">
-              {SERVICE_LINKS.map((s) => (
-                <Link
-                  key={s.url}
-                  href={s.url}
-                  className="block px-3 py-1.5 text-sm text-[var(--ll-muted)] hover:text-[var(--ll-teal)]"
-                >
-                  {s.name}
-                </Link>
-              ))}
-            </div>
-            {navigation_button.enable && (
-              <div className="pt-3">
-                <Link
-                  href={navigation_button.link}
-                  className="btn btn-primary w-full"
-                >
-                  {navigation_button.label}
+        <div className="bg-[#1D1D1D] border-t border-white/10">
+          <div className="container py-10">
+            <div className="grid md:grid-cols-12 gap-10 items-start">
+              <div className="md:col-span-7 grid sm:grid-cols-2 gap-x-8 gap-y-2">
+                {menu.main.map((item, idx) => {
+                  const active =
+                    item.url === "/"
+                      ? pathname === "/"
+                      : pathname === item.url || pathname.startsWith(`${item.url}/`);
+                  return (
+                    <Link
+                      key={item.url}
+                      href={item.url}
+                      className={`group flex items-baseline justify-between py-3 border-b border-white/10 transition-colors ${
+                        active ? "text-[#F12602]" : "text-[#E2E2E2] hover:text-[#F12602]"
+                      }`}
+                    >
+                      <span className="font-secondary text-2xl sm:text-3xl font-bold tracking-tight">
+                        {item.name}
+                      </span>
+                      <span className="text-xs text-[#919191] tabular-nums">
+                        / 0{idx + 1}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+
+              <div className="md:col-span-5 space-y-6 md:pl-8 md:border-l border-white/10">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.08em] text-[#919191] mb-3">
+                    Services
+                  </p>
+                  <div className="space-y-2">
+                    {SERVICE_LINKS.map((s) => (
+                      <Link
+                        key={s.url}
+                        href={s.url}
+                        className="block text-sm text-[#E2E2E2] hover:text-[#F12602] transition-colors"
+                      >
+                        {s.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-white/10">
+                  <p className="text-xs uppercase tracking-[0.08em] text-[#919191] mb-2">
+                    Direct Inquiry
+                  </p>
+                  <a
+                    href={`mailto:${params.footer_email}`}
+                    className="block text-base font-semibold text-white hover:text-[#F12602] transition-colors"
+                  >
+                    {params.footer_email}
+                  </a>
+                  <p className="text-xs text-[#919191] mt-1">
+                    {params.footer_phone} · {params.office_address}
+                  </p>
+                </div>
+
+                <Link href="/contact" className="btn btn-primary w-full sm:w-auto">
+                  Start a project <span aria-hidden="true">↗</span>
                 </Link>
               </div>
-            )}
+            </div>
           </div>
         </div>
       )}

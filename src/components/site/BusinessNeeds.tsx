@@ -9,12 +9,12 @@ export default function BusinessNeeds() {
   if (!data.enable) return null;
 
   return (
-    <section className="section ll-mist-band border-y border-[var(--ll-border)]">
+    <section className="section hp-dark-band">
       <div className="container">
         <div className="max-w-2xl mb-12">
-          <span className="ll-eyebrow mb-3">How We Deliver</span>
+          <span className="ll-eyebrow mb-3 text-[#919191]">How We Deliver</span>
           <h2
-            className="text-3xl lg:text-4xl font-bold hasHighlight"
+            className="text-3xl lg:text-5xl font-bold text-[#E2E2E2] hasHighlight-muted"
             dangerouslySetInnerHTML={{ __html: data.title }}
           />
         </div>
@@ -24,30 +24,30 @@ export default function BusinessNeeds() {
             <div
               key={item.number}
               data-reveal
-              className="ll-card ll-card-hover p-6 flex flex-col justify-between relative overflow-hidden"
+              className="bg-white rounded-2xl p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <span className="font-secondary font-bold text-2xl text-[var(--ll-orange)]">
+                  <span className="font-secondary font-bold text-2xl text-[#F12602]">
                     {item.number}
                   </span>
                   {item.icon && (
-                    <div className="size-10 rounded-lg bg-[var(--ll-mist)] border border-[var(--ll-border)] flex items-center justify-center">
+                    <div className="size-10 rounded-lg bg-[#F12602]/10 flex items-center justify-center">
                       <DynamicIcon
                         icon={item.icon}
-                        className="size-4 text-[var(--ll-teal)]"
+                        className="size-4 text-[#F12602]"
                       />
                     </div>
                   )}
                 </div>
-                <h3 className="text-base font-bold text-[var(--ll-ink)] tracking-wide mb-2.5">
+                <h3 className="text-base font-bold text-[#1B1717] tracking-wide mb-2.5">
                   {item.title}
                 </h3>
-                <p className="text-sm text-[var(--ll-body)] leading-relaxed">
+                <p className="text-sm text-[#505050] leading-relaxed">
                   {item.content}
                 </p>
               </div>
-              <div className="h-[3px] w-10 bg-[var(--ll-teal)] rounded-full mt-6" />
+              <div className="h-[2px] w-8 bg-[#F12602] rounded-full mt-6" />
             </div>
           ))}
         </div>

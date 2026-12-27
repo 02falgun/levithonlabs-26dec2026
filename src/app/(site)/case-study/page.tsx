@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import PortfolioView from "@/components/site/PortfolioView";
 
-export const revalidate = 60;
-
 export const metadata: Metadata = {
   title: "Portfolio",
   description:

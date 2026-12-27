@@ -1,13 +1,7 @@
 <svg width="210" height="50" viewBox="0 0 210 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="lev-mark-light" x1="0" y1="0" x2="50" y2="50" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FB923C"/>
-      <stop offset="1" stop-color="#EA7A24"/>
-    </linearGradient>
-  </defs>
-  <rect width="46" height="46" y="2" rx="11" fill="url(#lev-mark-light)"/>
-  <path d="M14.5 14H20.5V30.5H32.5V35.5H14.5V14Z" fill="white"/>
-  <path d="M25 14H31L33.8 21.2L28 23.6L25 14Z" fill="white" fill-opacity="0.9"/>
-  <text x="58" y="32" fill="#1F1915" font-family="'Inter Tight', 'Urbanist', system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.02em">Levithon</text>
-  <text x="148" y="32" fill="#F28430" font-family="'Inter Tight', 'Urbanist', system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.01em">Labs</text>
+  <rect width="42" height="42" y="4" rx="10" fill="#F12602"/>
+  <path d="M13 15H19V30H30V35H13V15Z" fill="#FFFFFF"/>
+  <path d="M23 15H29L31.5 22L26 24.2L23 15Z" fill="#FFFFFF" fill-opacity="0.9"/>
+  <text x="53" y="32" fill="#1B1717" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em">Levithon</text>
+  <text x="145" y="32" fill="#919191" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.02em">Labs</text>
 </svg>
