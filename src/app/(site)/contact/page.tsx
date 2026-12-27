@@ -34,7 +34,7 @@ export default function ContactPage() {
                 data.contact_info.items.map((item) => {
                   const inner = (
                     <>
-                      <div className="size-12 rounded-xl bg-[#F12602] text-white flex items-center justify-center shrink-0">
+                      <div className="size-12 rounded-xl bg-[var(--hp-accent)] text-[var(--hp-accent-on)] flex items-center justify-center shrink-0">
                         <DynamicIcon icon={item.icon ?? ""} className="size-5" />
                       </div>
                       <div>
@@ -67,22 +67,22 @@ export default function ContactPage() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="bg-[#1D1D1D] border border-white/10 rounded-2xl p-7 sm:p-10 lg:p-12">
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#E2E2E2] mb-2">
+              <div className="hp-card p-7 sm:p-10 lg:p-12">
+                <h2 className="text-2xl sm:text-3xl font-bold text-[var(--hp-ink)] mb-2">
                   Let&apos;s start{" "}
                   <span className="hp-two-tone-muted">the conversation</span>
                 </h2>
-                <p className="text-[#919191] text-sm mb-8">
+                <p className="text-[var(--hp-muted)] text-sm mb-8">
                   Tell us about your project, preferred service and timeline.
                 </p>
                 <Suspense
                   fallback={
-                    <div className="py-12 text-center text-[#919191] text-sm">
+                    <div className="py-12 text-center text-[var(--hp-muted)] text-sm">
                       Loading inquiry form…
                     </div>
                   }
                 >
-                  <ContactForm directEmail={directEmail} variant="dark" />
+                  <ContactForm directEmail={directEmail} variant="light" />
                 </Suspense>
               </div>
             </div>

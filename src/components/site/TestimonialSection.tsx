@@ -30,7 +30,7 @@ export default function TestimonialSection() {
               className="hp-card p-8 flex flex-col justify-between"
             >
               <div>
-                <span className="font-secondary font-bold text-4xl text-[#F12602] leading-none block mb-4">
+                <span className="font-secondary font-bold text-4xl text-[var(--hp-accent-text)] leading-none block mb-4">
                   “
                 </span>
                 <p className="text-[var(--hp-ink)] text-[15px] leading-relaxed font-medium">
@@ -49,7 +49,7 @@ export default function TestimonialSection() {
                 {item.link && (
                   <Link
                     href={item.link}
-                    className="text-xs font-semibold text-[#F12602] hover:underline shrink-0"
+                    className="text-xs font-semibold text-[var(--hp-accent-text)] hover:underline shrink-0"
                   >
                     {item.link_label ?? "Read ↗"}
                   </Link>

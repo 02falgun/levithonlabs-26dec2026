@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import { sanitizeUrl } from "@/lib/utils";
 import type { Project } from "@/types";
 
@@ -9,6 +10,7 @@ export interface ProjectCardViewProps {
   href?: string;
   previewMode?: boolean;
   index?: number;
+  featuredWide?: boolean;
 }
 
 export default function ProjectCardView({
@@ -16,6 +18,7 @@ export default function ProjectCardView({
   href,
   previewMode = false,
   index,
+  featuredWide = false,
 }: ProjectCardViewProps) {
   const linkHref = href ?? `/portfolio/${project.slug}`;
   const safeCover = sanitizeUrl(project.cover_image);
@@ -29,62 +32,79 @@ export default function ProjectCardView({
   };
 
   return (
-    <article className="group flex flex-col gap-3">
-      {/* Upper Large Rounded Visual Card */}
+    <article
+      data-reveal
+      className={`group flex flex-col gap-3 ${featuredWide ? "md:col-span-2" : ""}`}
+    >
+      {/* Clean Editorial Visual Card — Hover Scrim + Reveal (Hapto signature) */}
       <a
         href={linkHref}
         onClick={handleLinkClick}
-        className="block relative aspect-[16/11] rounded-2xl overflow-hidden bg-[#1B1717] border border-[var(--hp-border)]"
+        className={`block relative rounded-2xl overflow-hidden bg-[var(--hp-peach)] border border-[var(--hp-border)] ${
+          featuredWide ? "aspect-[16/9] md:aspect-[21/9]" : "aspect-[16/10]"
+        }`}
       >
         {safeCover ? (
           <>
             <img
               src={safeCover}
               alt={project.title || "Project cover"}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               loading="lazy"
               decoding="async"
             />
-            <div className="absolute inset-0 bg-[#1B1717]/40 group-hover:bg-[#1B1717]/25 transition-colors" />
-            <div className="absolute inset-0 flex items-center justify-center p-8">
-              {safeLogo ? (
-                <img
-                  src={safeLogo}
-                  alt={project.client_name || project.title}
-                  className="max-h-12 max-w-52 object-contain"
-                />
-              ) : (
-                <span className="font-secondary font-bold text-3xl sm:text-4xl text-white text-center tracking-tight">
-                  {project.title}
+            {/* Hover scrim fades in smoothly revealing project label & action pill */}
+            <div className="absolute inset-0 bg-[#1F1915]/0 group-hover:bg-[#1F1915]/48 transition-colors duration-400 flex items-center justify-center p-8">
+              <div className="opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-400 flex flex-col items-center gap-3 text-center">
+                {safeLogo ? (
+                  <img
+                    src={safeLogo}
+                    alt={project.client_name || project.title}
+                    className="max-h-12 max-w-52 object-contain"
+                  />
+                ) : (
+                  <span className="font-secondary font-bold text-2xl sm:text-3xl text-white tracking-tight">
+                    {project.client_name || project.title}
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--hp-accent)] text-[var(--hp-accent-on)] text-xs font-semibold">
+                  View Case Study
+                  <FaArrowUpRightFromSquare className="size-2.5" aria-hidden="true" />
                 </span>
-              )}
+              </div>
             </div>
+            {/* Corner index chip */}
+            {numLabel && (
+              <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-[#1F1915] text-[11px] font-semibold tabular-nums backdrop-blur-sm border border-[#F3DCC8]">
+                / {numLabel}
+              </span>
+            )}
           </>
         ) : (
           <div className="absolute inset-0 ll-monogram-panel p-8 sm:p-10 flex flex-col justify-between">
             <div className="flex items-center justify-between text-xs uppercase tracking-[0.06em]">
-              <span className="text-[#919191]">{project.category}</span>
-              <span className="text-[#F12602] font-bold tabular-nums">
+              <span className="text-[var(--hp-muted)]">{project.category}</span>
+              <span className="text-[var(--hp-accent-text)] font-bold tabular-nums">
                 {numLabel ? `/ ${numLabel}` : project.featured ? "Featured" : "↗"}
               </span>
             </div>
             <div className="my-auto py-6">
-              <h3 className="font-secondary font-bold text-3xl sm:text-4xl lg:text-[42px] text-white leading-[1.08] tracking-[-0.03em] group-hover:text-[#F12602] transition-colors">
+              <h3 className="font-secondary font-bold text-3xl sm:text-4xl text-[var(--hp-ink)] leading-[1.08] tracking-[-0.03em] group-hover:text-[var(--hp-accent-text)] transition-colors">
                 {project.title}
               </h3>
               {(project.client_name || project.location) && (
-                <p className="text-sm text-[#919191] mt-3">
+                <p className="text-sm text-[var(--hp-muted)] mt-3">
                   {[project.client_name, project.location]
                     .filter(Boolean)
                     .join(" · ")}
                 </p>
               )}
             </div>
-            <div className="flex items-center justify-between text-xs text-[#919191] pt-4 border-t border-white/10">
+            <div className="flex items-center justify-between text-xs text-[var(--hp-muted)] pt-4 border-t border-[var(--hp-border)]">
               <span className="line-clamp-1 pr-4">
                 {project.project_type || project.industry || "Case Study"}
               </span>
-              <span className="text-white group-hover:text-[#F12602] transition-colors shrink-0 font-semibold">
+              <span className="text-[var(--hp-ink)] group-hover:text-[var(--hp-accent-text)] transition-colors shrink-0 font-semibold">
                 View ↗
               </span>
             </div>
@@ -92,12 +112,12 @@ export default function ProjectCardView({
         )}
       </a>
 
-      {/* Detached Pure White Meta Bar Underneath (exact Hapto signature) */}
-      <div className="hp-card px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      {/* Detached Pure White Meta Bar Underneath */}
+      <div className="hp-card px-6 py-4 flex flex-wrap items-center justify-between gap-3 transition-colors group-hover:border-[var(--hp-accent)]">
         <a
           href={linkHref}
           onClick={handleLinkClick}
-          className="font-secondary font-bold text-lg sm:text-xl text-[var(--hp-ink)] hover:text-[#F12602] transition-colors"
+          className="font-secondary font-bold text-lg sm:text-xl text-[var(--hp-ink)] group-hover:text-[var(--hp-accent-text)] hp-link-ease"
         >
           {project.title || "Untitled Project"}
         </a>
@@ -107,7 +127,7 @@ export default function ProjectCardView({
             displayTags.map((tag) => (
               <span
                 key={tag}
-                className="px-3.5 py-1 rounded-full border border-[var(--hp-border)] text-xs font-medium text-[var(--hp-eyebrow)] capitalize"
+                className="px-3.5 py-1 rounded-full border border-[var(--hp-border)] bg-[var(--hp-soft)]/50 text-xs font-medium text-[var(--hp-eyebrow)] capitalize"
               >
                 {tag}
               </span>

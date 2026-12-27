@@ -17,8 +17,8 @@ export default function DotWavePattern({
         cx: 16 + col * 24,
         cy: 20 + row * 22 + yOffset,
         r: isAccent ? 3 : 2,
-        fill: isAccent ? "#F12602" : "#919191",
-        opacity: isAccent ? 0.55 : 0.2,
+        fill: isAccent ? "#FB923C" : "#D6B296",
+        opacity: isAccent ? 0.6 : 0.3,
       });
     }
   }

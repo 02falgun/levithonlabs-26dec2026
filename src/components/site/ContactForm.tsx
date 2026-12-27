@@ -125,7 +125,7 @@ export default function ContactForm({
 
   const inputCls = isDark ? "hp-dark-input" : "ll-input";
   const labelCls = isDark
-    ? "block text-xs font-semibold uppercase tracking-[0.06em] text-[#E2E2E2] mb-2"
+    ? "block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--hp-band-ink)] mb-2"
     : "block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--hp-ink)] mb-2";
 
   return (
@@ -199,7 +199,7 @@ export default function ContactForm({
             id={`c-service-${variant}`}
             value={service}
             onChange={(e) => setService(e.target.value)}
-            className={`${inputCls} ${isDark ? "bg-[#1D1D1D]" : ""}`}
+            className={inputCls}
           >
             <option value="">Select a service</option>
             {SERVICE_OPTIONS.map((opt) => (
@@ -217,7 +217,7 @@ export default function ContactForm({
             id={`c-currency-${variant}`}
             value={currency}
             onChange={(e) => setCurrency(e.target.value as "NPR" | "USD")}
-            className={`${inputCls} ${isDark ? "bg-[#1D1D1D]" : ""}`}
+            className={inputCls}
           >
             <option value="NPR">NPR</option>
             <option value="USD">USD</option>
@@ -225,10 +225,10 @@ export default function ContactForm({
         </div>
       </div>
 
-      {/* Hapto Budget Radio Chips */}
+      {/* Budget Radio Chips (2x2 grid so every label displays cleanly without truncation) */}
       <div>
         <span className={labelCls}>Estimated Budget</span>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           {BUDGET_CHIPS.map((chip) => {
             const active = budget === chip;
             return (
@@ -236,20 +236,18 @@ export default function ContactForm({
                 key={chip}
                 type="button"
                 onClick={() => setBudget(chip)}
-                className={`px-3 py-3 rounded-lg text-xs font-semibold border transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                className={`px-4 py-3 rounded-lg text-xs font-semibold border transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap ${
                   active
-                    ? "bg-[#F12602] border-[#F12602] text-white"
-                    : isDark
-                      ? "bg-transparent border-[#505050] text-[#E2E2E2] hover:border-[#F12602]"
-                      : "bg-[var(--hp-soft)] border-[var(--hp-border)] text-[var(--hp-ink)] hover:border-[#F12602]"
+                    ? "bg-[var(--hp-accent)] border-[var(--hp-accent)] text-[var(--hp-accent-on)]"
+                    : "bg-[var(--hp-soft)] border-[var(--hp-border)] text-[var(--hp-ink)] hover:border-[var(--hp-accent)]"
                 }`}
               >
                 <span
-                  className={`size-2 rounded-full ${
-                    active ? "bg-white" : isDark ? "bg-[#505050]" : "bg-[#919191]"
+                  className={`size-2 rounded-full shrink-0 ${
+                    active ? "bg-[var(--hp-accent-on)]" : "bg-[var(--hp-muted)]/60"
                   }`}
                 />
-                <span className="truncate">{chip}</span>
+                <span>{chip}</span>
               </button>
             );
           })}
@@ -273,7 +271,7 @@ export default function ContactForm({
 
       <label
         className={`flex items-start gap-3 text-sm cursor-pointer ${
-          isDark ? "text-[#919191]" : "text-[var(--hp-body)]"
+          isDark ? "text-[var(--hp-band-body)]" : "text-[var(--hp-body)]"
         }`}
       >
         <input
@@ -281,12 +279,12 @@ export default function ContactForm({
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
           required
-          className="mt-1 rounded border-[#505050] text-[#F12602] focus:ring-[#F12602]"
+          className="mt-1 rounded border-[var(--hp-input-border)] text-[var(--hp-accent-text)] accent-[var(--hp-accent-text)] focus:ring-[var(--hp-accent)]"
         />
         <span>
           I agree to Levithon Labs using these details to respond to my inquiry
           under the{" "}
-          <Link href="/privacy-policy" className="text-[#F12602] hover:underline">
+          <Link href="/privacy-policy" className="text-[var(--hp-accent-text)] hover:underline">
             Privacy Policy
           </Link>
           .
@@ -295,15 +293,11 @@ export default function ContactForm({
 
       {prepared && (
         <div
-          className={`rounded-xl border px-5 py-4 text-sm space-y-3 ${
-            isDark
-              ? "bg-[#261917] border-[#F12602]/40 text-[#E2E2E2]"
-              : "bg-[#FFF3F0] border-[#F12602]/30 text-[#1B1717]"
-          }`}
+          className="rounded-xl border border-[var(--ll-orange-border)] bg-[var(--hp-soft)] text-[var(--hp-ink)] px-5 py-4 text-sm space-y-3"
         >
           <p>
             Your email client should open with your draft addressed to{" "}
-            <span className="font-semibold text-[#F12602]">{directEmail}</span>.
+            <span className="font-semibold text-[var(--hp-accent-text)]">{directEmail}</span>.
           </p>
           <div className="flex flex-wrap gap-2">
             <a href={buildMailtoHref()} className="btn btn-primary btn-sm">
@@ -321,7 +315,7 @@ export default function ContactForm({
       )}
 
       {errorMsg && (
-        <div className="rounded-lg bg-[#F12602]/10 border border-[#F12602]/40 px-4 py-3 text-[#F12602] text-sm">
+        <div className="rounded-lg bg-[var(--ll-orange-soft)] border border-[var(--ll-orange-border)] px-4 py-3 text-[var(--hp-accent-text)] text-sm">
           {errorMsg}
         </div>
       )}

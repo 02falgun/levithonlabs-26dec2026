@@ -26,7 +26,7 @@ export default function Accordion({
       >
         <div className="flex items-baseline gap-4 min-w-0">
           {label && (
-            <span className="text-xs font-medium text-[#919191] tabular-nums shrink-0">
+            <span className="text-xs font-medium text-[var(--hp-muted)] tabular-nums shrink-0">
               {label}
             </span>
           )}

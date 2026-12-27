@@ -1,21 +1,21 @@
 <svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#0D2436"/>
-  <rect x="0" y="0" width="1200" height="8" fill="#EA7A24"/>
-  <g opacity="0.22" fill="#2CB5C6">
+  <rect width="1200" height="630" fill="#FFF7F0"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#FB923C"/>
+  <g opacity="0.32" fill="#FB923C">
     <circle cx="960" cy="120" r="4"/><circle cx="1000" cy="120" r="4"/><circle cx="1040" cy="120" r="4"/><circle cx="1080" cy="120" r="4"/><circle cx="1120" cy="120" r="4"/>
     <circle cx="960" cy="160" r="4"/><circle cx="1000" cy="160" r="4"/><circle cx="1040" cy="160" r="4"/><circle cx="1080" cy="160" r="4"/><circle cx="1120" cy="160" r="4"/>
     <circle cx="960" cy="200" r="4"/><circle cx="1000" cy="200" r="4"/><circle cx="1040" cy="200" r="4"/><circle cx="1080" cy="200" r="4"/><circle cx="1120" cy="200" r="4"/>
     <circle cx="960" cy="240" r="4"/><circle cx="1000" cy="240" r="4"/><circle cx="1040" cy="240" r="4"/><circle cx="1080" cy="240" r="4"/><circle cx="1120" cy="240" r="4"/>
   </g>
   <g transform="translate(100, 140)">
-    <rect width="64" height="64" rx="16" fill="#EA7A24"/>
-    <path d="M19 17H27.5V39H45V46H19V17Z" fill="white"/>
-    <path d="M34 17H42L46 27.5L38 31L34 17Z" fill="white" fill-opacity="0.9"/>
-    <text x="84" y="43" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.02em">Levithon</text>
-    <text x="224" y="43" fill="#FFA057" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="600">Labs</text>
+    <rect width="64" height="64" rx="16" fill="#FB923C"/>
+    <path d="M19 17H27.5V39H45V46H19V17Z" fill="#1F1915"/>
+    <path d="M34 17H42L46 27.5L38 31L34 17Z" fill="#1F1915" fill-opacity="0.88"/>
+    <text x="84" y="43" fill="#1F1915" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.02em">Levithon</text>
+    <text x="224" y="43" fill="#C2410C" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="600">Labs</text>
   </g>
-  <text x="100" y="325" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-0.03em">Technology meets</text>
-  <text x="100" y="405" fill="#FFA057" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-0.03em">creativity.</text>
-  <text x="100" y="472" fill="#C9D7E2" font-family="system-ui, -apple-system, sans-serif" font-size="25">Software Engineering  ·  AI Research  ·  Multimedia  ·  Digital Strategy</text>
-  <text x="100" y="535" fill="#2CB5C6" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="600">Janakpurdham, Nepal  ·  levithonlabs.com</text>
+  <text x="100" y="325" fill="#1F1915" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-0.03em">Technology meets</text>
+  <text x="100" y="405" fill="#C2410C" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-0.03em">creativity.</text>
+  <text x="100" y="472" fill="#59493E" font-family="system-ui, -apple-system, sans-serif" font-size="25">Software Engineering  ·  AI Research  ·  Multimedia  ·  Digital Strategy</text>
+  <text x="100" y="535" fill="#C2410C" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="600">Janakpurdham, Nepal  ·  levithonlabs.com</text>
 </svg>

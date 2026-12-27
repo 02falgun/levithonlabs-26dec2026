@@ -12,9 +12,9 @@ export default function BusinessNeeds() {
     <section className="section hp-dark-band">
       <div className="container">
         <div className="max-w-2xl mb-12">
-          <span className="ll-eyebrow mb-3 text-[#919191]">How We Deliver</span>
+          <span className="ll-eyebrow mb-3 text-[var(--hp-band-muted)]">How We Deliver</span>
           <h2
-            className="text-3xl lg:text-5xl font-bold text-[#E2E2E2] hasHighlight-muted"
+            className="text-3xl lg:text-5xl font-bold text-[var(--hp-band-ink)] hasHighlight-muted"
             dangerouslySetInnerHTML={{ __html: data.title }}
           />
         </div>
@@ -24,30 +24,30 @@ export default function BusinessNeeds() {
             <div
               key={item.number}
               data-reveal
-              className="bg-white rounded-2xl p-6 flex flex-col justify-between"
+              className="hp-card p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <span className="font-secondary font-bold text-2xl text-[#F12602]">
+                  <span className="font-secondary font-bold text-2xl text-[var(--hp-accent-text)]">
                     {item.number}
                   </span>
                   {item.icon && (
-                    <div className="size-10 rounded-lg bg-[#F12602]/10 flex items-center justify-center">
+                    <div className="size-10 rounded-lg bg-[var(--hp-soft)] flex items-center justify-center">
                       <DynamicIcon
                         icon={item.icon}
-                        className="size-4 text-[#F12602]"
+                        className="size-4 text-[var(--hp-accent-text)]"
                       />
                     </div>
                   )}
                 </div>
-                <h3 className="text-base font-bold text-[#1B1717] tracking-wide mb-2.5">
+                <h3 className="text-base font-bold text-[var(--hp-ink)] tracking-wide mb-2.5">
                   {item.title}
                 </h3>
-                <p className="text-sm text-[#505050] leading-relaxed">
+                <p className="text-sm text-[var(--hp-body)] leading-relaxed">
                   {item.content}
                 </p>
               </div>
-              <div className="h-[2px] w-8 bg-[#F12602] rounded-full mt-6" />
+              <div className="h-[2px] w-8 bg-[var(--hp-accent)] rounded-full mt-6" />
             </div>
           ))}
         </div>

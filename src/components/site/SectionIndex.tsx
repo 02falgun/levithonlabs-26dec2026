@@ -1,3 +1,23 @@
+export function SlashLoader({
+  count = 5,
+  className = "",
+}: {
+  count?: number;
+  className?: string;
+}) {
+  return (
+    <span className={`hp-slash-loader ${className}`} aria-hidden="true">
+      {Array.from({ length: count }).map((_, i) => (
+        <span
+          key={i}
+          className="hp-slash-bar"
+          style={{ animationDelay: `${i * 0.16}s` }}
+        />
+      ))}
+    </span>
+  );
+}
+
 export default function SectionIndex({
   label,
   index,
@@ -8,23 +28,30 @@ export default function SectionIndex({
   dark?: boolean;
 }) {
   return (
-    <div
-      className={`flex items-center justify-between gap-4 pb-6 mb-12 border-b text-sm uppercase tracking-[0.04em] ${
-        dark
-          ? "border-white/12 text-[#919191]"
-          : "border-[var(--hp-border)] text-[var(--hp-eyebrow)]"
-      }`}
-    >
-      <div className="flex items-center gap-3">
-        <span>{label}</span>
-        <span className="flex items-center gap-0.5 text-xs tracking-tighter" aria-hidden="true">
-          <span className="text-[#F12602] font-bold">///</span>
-          <span className={dark ? "text-white/25" : "text-black/20"}>///</span>
+    <div className="mb-12">
+      <div
+        className={`flex items-center justify-between gap-4 pb-5 text-sm uppercase tracking-[0.04em] ${
+          dark ? "text-[var(--hp-band-muted)]" : "text-[var(--hp-eyebrow)]"
+        }`}
+      >
+        <div className="flex items-center gap-3.5">
+          <span>{label}</span>
+          <SlashLoader />
+        </div>
+        <span
+          className={`font-medium tabular-nums ${
+            dark ? "text-[var(--hp-band-ink)]" : "text-[var(--hp-ink)]"
+          }`}
+        >
+          ( + {index} )
         </span>
       </div>
-      <span className={`font-medium tabular-nums ${dark ? "text-[#E2E2E2]" : "text-[var(--hp-ink)]"}`}>
-        ( + {index} )
-      </span>
+      <div
+        data-index-line
+        className={`h-[1px] w-full ${
+          dark ? "bg-[var(--hp-band-border)]" : "bg-[var(--hp-border)]"
+        }`}
+      />
     </div>
   );
 }

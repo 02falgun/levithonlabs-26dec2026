@@ -20,7 +20,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 const baseUrl = config.site.base_url.replace(/\/$/, "");
 
-// Default light mode matches Hapto's alternating #F4F4F4 light canvas + #1B1717 dark bands + #F12602 accents.
+// Default light mode uses the light orange (#FFF5EB / #FB923C) and white (#FFFFFF) palette.
 const themeInitScript = `
 (function () {
   try {

@@ -48,29 +48,29 @@ export default function ProjectDetailContent({
 
   return (
     <div className="w-full">
-      {/* Hapto Dark Project Header */}
-      <section className="hp-dark-band pt-32 pb-20 lg:pt-36 lg:pb-24 border-b border-white/10">
+      {/* Light Orange Project Header */}
+      <section className="hp-dark-band pt-32 pb-20 lg:pt-36 lg:pb-24 border-b border-[var(--hp-band-border)]">
         <div className="container">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.06em] text-[#919191] mb-6">
-              <span className="text-[#F12602] font-bold">///</span>
+            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.06em] text-[var(--hp-band-muted)] mb-6">
+              <span className="text-[var(--hp-accent-text)] font-bold">///</span>
               <span>{project.category || "Portfolio"}</span>
               {project.completion_date && (
                 <>
                   <span>·</span>
-                  <span className="text-[#E2E2E2]">{project.completion_date}</span>
+                  <span className="text-[var(--hp-band-ink)]">{project.completion_date}</span>
                 </>
               )}
             </div>
             <h1
               className={`${
                 isMobilePreview ? "text-3xl" : "text-4xl sm:text-5xl lg:text-6xl"
-              } font-bold text-[#E2E2E2] leading-[1.06] tracking-[-0.03em] mb-6`}
+              } font-bold text-[var(--hp-band-ink)] leading-[1.06] tracking-[-0.03em] mb-6`}
             >
               {project.title || "Untitled Project"}
             </h1>
             {project.short_description && (
-              <p className="text-[#919191] text-base sm:text-xl leading-relaxed mb-8 max-w-2xl">
+              <p className="text-[var(--hp-band-body)] text-base sm:text-xl leading-relaxed mb-8 max-w-2xl">
                 {project.short_description}
               </p>
             )}

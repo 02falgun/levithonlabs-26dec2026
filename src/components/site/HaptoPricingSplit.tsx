@@ -2,6 +2,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import {
+  FaArrowRight,
+  FaArrowUpRightFromSquare,
+  FaBolt,
+  FaCheck,
+  FaCopy,
+  FaEnvelope,
+  FaMinus,
+} from "react-icons/fa6";
 import config from "@/config/config.json";
 import type { PricingData } from "@/types";
 
@@ -38,8 +47,8 @@ export default function HaptoPricingSplit({ data }: { data: PricingData }) {
         <div>
           <div className="flex items-start justify-between gap-4 mb-6">
             <div className="flex items-start gap-4">
-              <div className="size-12 rounded-xl bg-[#F12602] text-white flex items-center justify-center shrink-0 text-lg font-bold">
-                ⚡
+              <div className="size-12 rounded-xl bg-[var(--hp-accent)] text-[var(--hp-accent-on)] flex items-center justify-center shrink-0">
+                <FaBolt className="size-5" aria-hidden="true" />
               </div>
               <div>
                 <h3 className="text-2xl font-bold text-[var(--hp-ink)] leading-snug">
@@ -61,8 +70,8 @@ export default function HaptoPricingSplit({ data }: { data: PricingData }) {
                 onClick={() => setSelectedIdx(idx)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   idx === selectedIdx
-                    ? "bg-[#1B1717] text-white"
-                    : "bg-[var(--hp-soft)] text-[var(--hp-body)] hover:text-[#F12602]"
+                    ? "bg-[var(--hp-accent)] text-[var(--hp-accent-on)]"
+                    : "bg-[var(--hp-soft)] text-[var(--hp-body)] hover:text-[var(--hp-accent-text)]"
                 }`}
               >
                 {plan.title}
@@ -99,22 +108,32 @@ export default function HaptoPricingSplit({ data }: { data: PricingData }) {
             </div>
           </div>
 
-          {/* 2-Column Feature Checklist with #F12602 checkmarks */}
-          <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3.5 mb-8">
+          {/* Feature Checklist (balanced grid so odd items never leave awkward orphan) */}
+          <ul
+            className={`grid gap-x-6 gap-y-3.5 mb-8 ${
+              (activePlan?.features ?? []).length % 2 === 0
+                ? "sm:grid-cols-2"
+                : "sm:grid-cols-1"
+            }`}
+          >
             {(activePlan?.features ?? []).map((f) => (
               <li key={f.label} className="flex items-start gap-2.5 text-sm">
                 <span
-                  className={`font-bold shrink-0 mt-0.5 ${
-                    f.included ? "text-[#F12602]" : "text-[#919191]"
+                  className={`shrink-0 mt-0.5 ${
+                    f.included ? "text-[var(--hp-accent-text)]" : "text-[var(--hp-muted)]"
                   }`}
                 >
-                  {f.included ? "✓" : "–"}
+                  {f.included ? (
+                    <FaCheck className="size-3.5" aria-hidden="true" />
+                  ) : (
+                    <FaMinus className="size-3.5" aria-hidden="true" />
+                  )}
                 </span>
                 <span
                   className={
                     f.included
                       ? "text-[var(--hp-ink)] font-medium"
-                      : "text-[#919191]"
+                      : "text-[var(--hp-muted)]"
                   }
                 >
                   {f.label}
@@ -130,7 +149,8 @@ export default function HaptoPricingSplit({ data }: { data: PricingData }) {
           )}&currency=${currency}`}
           className="btn btn-outline w-full"
         >
-          Start your project <span aria-hidden="true">↗</span>
+          Start your project
+          <FaArrowUpRightFromSquare className="size-3.5" aria-hidden="true" />
         </Link>
       </div>
 
@@ -144,7 +164,7 @@ export default function HaptoPricingSplit({ data }: { data: PricingData }) {
 
           {/* Nested Bordered Team Card */}
           <div className="rounded-xl border border-[var(--hp-border)] p-4 flex items-center gap-4 mb-6">
-            <div className="size-12 rounded-xl bg-[#1B1717] text-white font-secondary font-bold flex items-center justify-center shrink-0">
+            <div className="size-12 rounded-xl bg-[var(--hp-accent)] text-[var(--hp-accent-on)] font-secondary font-bold flex items-center justify-center shrink-0">
               LL
             </div>
             <div>
@@ -155,7 +175,7 @@ export default function HaptoPricingSplit({ data }: { data: PricingData }) {
                 Janakpurdham, Nepal
               </p>
               <p className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--hp-ink)] mt-1">
-                <span className="size-2 rounded-full bg-[#22C55E]" aria-hidden="true" />
+                <span className="size-2 rounded-full bg-[var(--hp-green)] hp-dot-pulse" aria-hidden="true" />
                 Sun – Fri, 9:30 AM – 6:30 PM NPT
               </p>
             </div>
@@ -169,7 +189,7 @@ export default function HaptoPricingSplit({ data }: { data: PricingData }) {
               "Custom quotes for AI, multimedia & strategy",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5">
-                <span className="text-[#F12602] font-bold">✓</span>
+                <FaCheck className="size-3.5 text-[var(--hp-accent-text)] shrink-0 mt-1" aria-hidden="true" />
                 <span>{item}</span>
               </li>
             ))}
@@ -178,14 +198,15 @@ export default function HaptoPricingSplit({ data }: { data: PricingData }) {
 
         <div className="space-y-3">
           <Link href="/pricing" className="btn btn-outline w-full">
-            Compare all plans <span aria-hidden="true">→</span>
+            Compare all plans
+            <FaArrowRight className="size-3.5" aria-hidden="true" />
           </Link>
 
           {/* Nested Copy-Email Box */}
           <div className="hp-soft-box p-3.5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="size-9 rounded-lg bg-[#F12602] text-white inline-flex items-center justify-center shrink-0 text-xs font-bold">
-                ✉
+              <span className="size-9 rounded-lg bg-[var(--hp-accent)] text-[var(--hp-accent-on)] inline-flex items-center justify-center shrink-0">
+                <FaEnvelope className="size-3.5" aria-hidden="true" />
               </span>
               <span className="text-sm font-semibold text-[var(--hp-ink)] truncate">
                 {email}
@@ -194,9 +215,19 @@ export default function HaptoPricingSplit({ data }: { data: PricingData }) {
             <button
               type="button"
               onClick={handleCopy}
-              className="text-xs font-semibold px-3 py-1.5 rounded-full bg-white text-[#1B1717] border border-[var(--hp-border)] hover:border-[#F12602] hover:text-[#F12602] transition-colors shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--hp-surface)] text-[var(--hp-ink)] border border-[var(--hp-border)] hover:border-[var(--hp-accent)] hover:text-[var(--hp-accent-text)] transition-opacity duration-200 hover:opacity-85 shrink-0 cursor-pointer"
             >
-              {copied ? "Copied!" : "Copy"}
+              {copied ? (
+                <>
+                  <FaCheck className="size-3 text-[var(--hp-green)]" aria-hidden="true" />
+                  Copied!
+                </>
+              ) : (
+                <>
+                  <FaCopy className="size-3" aria-hidden="true" />
+                  Copy
+                </>
+              )}
             </button>
           </div>
         </div>

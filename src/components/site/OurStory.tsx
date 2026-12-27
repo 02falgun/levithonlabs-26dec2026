@@ -18,25 +18,25 @@ export default function OurStory() {
       <div className="container">
         <div className="hp-card overflow-hidden">
           <div className="grid lg:grid-cols-12">
-            {/* Left Dark Executive Panel */}
-            <div className="lg:col-span-4 hp-dark-band p-8 lg:p-10 flex flex-col justify-between">
+            {/* Left Warm Executive Panel */}
+            <div className="lg:col-span-4 hp-dark-band p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[var(--hp-band-border)]">
               <div>
-                <span className="text-xs font-medium uppercase tracking-[0.1em] text-[#F12602] block mb-6">
+                <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--hp-accent-text)] block mb-6">
                   {data.badge ?? "Our Story"}
                 </span>
                 <div
-                  className="size-20 rounded-xl bg-[#F12602] flex items-center justify-center mb-5"
+                  className="size-20 rounded-xl bg-[var(--hp-accent)] flex items-center justify-center mb-5"
                   aria-hidden="true"
                 >
-                  <span className="font-secondary font-bold text-2xl text-white">
+                  <span className="font-secondary font-bold text-2xl text-[var(--hp-accent-on)]">
                     {initials || "LL"}
                   </span>
                 </div>
-                <p className="text-white font-bold text-xl">{data.ceo.name}</p>
-                <p className="text-[#919191] text-sm mt-1">{data.ceo.role}</p>
+                <p className="text-[var(--hp-band-ink)] font-bold text-xl">{data.ceo.name}</p>
+                <p className="text-[var(--hp-band-muted)] text-sm mt-1">{data.ceo.role}</p>
               </div>
-              <div className="mt-10 pt-6 border-t border-white/12">
-                <p className="text-xs text-[#919191]">
+              <div className="mt-10 pt-6 border-t border-[var(--hp-band-border)]">
+                <p className="text-xs text-[var(--hp-band-muted)]">
                   Janakpurdham, Nepal · Established 2026
                 </p>
               </div>
@@ -60,7 +60,7 @@ export default function OurStory() {
                       key={point}
                       className="hp-soft-box p-4 text-sm font-medium text-[var(--hp-ink)] leading-snug"
                     >
-                      <span className="block w-5 h-[2px] bg-[#F12602] mb-2.5" />
+                      <span className="block w-5 h-[2px] bg-[var(--hp-accent)] mb-2.5" />
                       {point}
                     </div>
                   ))}

@@ -5,17 +5,17 @@
 /* Theme tokens (colors/sizes as runtime CSS vars so dark mode overrides work) */
 @theme {
   /* === Colors === */
-  --color-primary: #F28430;
-  --color-primary-light: #E06B1F;
-  --color-secondary: #DC2626;
+  --color-primary: #FB923C;
+  --color-primary-light: #FDBA74;
+  --color-secondary: #C2410C;
   --color-navy: #1F1915;
-  --color-teal: #D96B27;
+  --color-teal: #C2410C;
   --color-body: #FFFFFF;
-  --color-border: #F3E1D3;
+  --color-border: #F3DCC8;
   --color-light: #FFFFFF;
-  --color-dark: #FFF7F0;
-  --color-text: #4A4139;
-  --color-text-dark: #75685D;
+  --color-dark: #FFF5EB;
+  --color-text: #59493E;
+  --color-text-dark: #6E594B;
   --color-text-light: #1F1915;
 
   /* === Font Sizes === */

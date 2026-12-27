@@ -116,8 +116,8 @@ export default function PortfolioBrowser({
                 onClick={() => setSelectedCategory(category)}
                 className={`px-4 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer ${
                   active
-                    ? "bg-[#F12602] text-white"
-                    : "bg-[var(--hp-soft)] text-[var(--hp-body)] hover:text-[#F12602]"
+                    ? "bg-[var(--hp-accent)] text-[var(--hp-accent-on)]"
+                    : "bg-[var(--hp-soft)] text-[var(--hp-body)] hover:text-[var(--hp-accent-text)]"
                 }`}
               >
                 {SHORT_LABELS[category] ?? category}

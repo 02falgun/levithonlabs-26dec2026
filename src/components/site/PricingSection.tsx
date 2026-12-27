@@ -77,7 +77,7 @@ export default function PricingSection({
                 key={plan.title}
                 className={`hp-card p-8 flex flex-col justify-between relative overflow-hidden ${
                   plan.is_featured
-                    ? "border-[#F12602]"
+                    ? "border-[var(--hp-accent)]"
                     : "ll-card-hover"
                 }`}
               >
@@ -138,7 +138,7 @@ export default function PricingSection({
                       >
                         <span
                           className={`font-bold shrink-0 mt-0.5 ${
-                            f.included ? "text-[#F12602]" : "text-[#919191]"
+                            f.included ? "text-[var(--hp-accent-text)]" : "text-[var(--hp-muted)]"
                           }`}
                         >
                           {f.included ? "✓" : "–"}
@@ -147,7 +147,7 @@ export default function PricingSection({
                           className={
                             f.included
                               ? "text-[var(--hp-ink)]"
-                              : "text-[#919191]"
+                              : "text-[var(--hp-muted)]"
                           }
                         >
                           {f.label}
