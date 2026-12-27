@@ -40,8 +40,8 @@ export default function ProjectCardView({
       <a
         href={linkHref}
         onClick={handleLinkClick}
-        className={`block relative rounded-2xl overflow-hidden bg-[var(--hp-peach)] border border-[var(--hp-border)] ${
-          featuredWide ? "aspect-[16/9] md:aspect-[21/9]" : "aspect-[16/10]"
+        className={`block relative rounded-2xl overflow-hidden bg-[var(--hp-peach)] border ${
+          featuredWide ? "border-[var(--hp-input-border)]/70 aspect-[16/9] md:aspect-[21/9]" : "border-[var(--hp-border)] aspect-[16/10]"
         }`}
       >
         {safeCover ? (

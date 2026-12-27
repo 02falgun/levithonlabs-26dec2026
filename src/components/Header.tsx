@@ -148,9 +148,9 @@ export default function Header() {
 
           <div
             id="site-nav-drawer"
-            className="fixed top-[96px] right-4 left-4 sm:left-auto sm:right-6 lg:right-10 sm:w-[min(640px,calc(100vw-3rem))] max-h-[calc(100vh-116px)] overflow-y-auto bg-[var(--hp-drawer-bg)] border border-[var(--hp-border)] rounded-2xl p-6 sm:p-8 shadow-xl z-50"
+            className="fixed top-[92px] right-4 left-4 sm:left-auto sm:right-6 lg:right-10 sm:w-[min(640px,calc(100vw-3rem))] max-h-[calc(100vh-108px)] overflow-y-auto bg-[var(--hp-drawer-bg)] border border-[var(--hp-border)] rounded-2xl p-5 sm:p-6 shadow-xl z-50"
           >
-            <div className="flex items-center justify-between pb-4 mb-2 border-b border-[var(--hp-border)]">
+            <div className="flex items-center justify-between pb-3 mb-1 border-b border-[var(--hp-border)]">
               <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--hp-muted)]">
                 Navigation
               </span>
@@ -174,13 +174,13 @@ export default function Header() {
                   <Link
                     key={item.url}
                     href={item.url}
-                    className={`group flex items-baseline justify-between py-3.5 hp-link-ease ${
+                    className={`group flex items-baseline justify-between py-2.5 hp-link-ease ${
                       active
                         ? "text-[var(--hp-accent-text)]"
                         : "text-[var(--hp-ink)] hover:text-[var(--hp-accent-text)]"
                     }`}
                   >
-                    <span className="font-secondary text-2xl sm:text-[26px] font-bold tracking-tight">
+                    <span className="font-secondary text-xl sm:text-2xl font-bold tracking-tight">
                       {item.name}
                     </span>
                     <span className="text-xs text-[var(--hp-muted)] tabular-nums">
@@ -191,7 +191,7 @@ export default function Header() {
               })}
             </div>
 
-            <div className="mt-6 pt-5 border-t border-[var(--hp-border)] grid sm:grid-cols-2 gap-6 items-end">
+            <div className="mt-4 pt-4 border-t border-[var(--hp-border)] grid sm:grid-cols-2 gap-5 items-end">
               <div>
                 <p className="text-xs uppercase tracking-[0.08em] text-[var(--hp-muted)] mb-2.5">
                   Services

@@ -109,7 +109,7 @@ export default async function HomePage() {
             </div>
 
             <div className="lg:col-span-3 lg:pb-3 space-y-6" data-hero-enter>
-              <p className="text-[var(--hp-band-body)] text-base leading-relaxed">
+              <p className="text-[var(--hp-ink)] text-base font-medium leading-relaxed">
                 {homepageData.banner.content}
               </p>
               <div className="flex flex-wrap items-center gap-3">
