@@ -17,34 +17,38 @@ export default function TeamCard({
     .join("");
 
   return (
-    <div className="text-center group">
-      <div className="relative overflow-hidden rounded-3xl mb-6 bg-light border border-border">
-        {image ? (
-          <img
-            src={image}
-            alt={name}
-            loading="lazy"
-            decoding="async"
-            className="w-full aspect-square object-cover object-top transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <div
-            className="w-full aspect-square flex flex-col items-center justify-center bg-linear-to-br from-primary/20 via-primary-light/15 to-body relative transition-transform duration-500 group-hover:scale-105"
-            aria-hidden="true"
-          >
-            <span className="font-secondary font-bold text-5xl text-white/90 tracking-tight">
-              {initials}
-            </span>
-            <span className="text-[11px] uppercase tracking-[0.18em] text-primary mt-3">
-              Levithon Labs
-            </span>
-          </div>
+    <div className="ll-card ll-card-hover overflow-hidden flex flex-col">
+      {image ? (
+        <img
+          src={image}
+          alt={name}
+          className="w-full aspect-square object-cover object-top"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <div
+          className="w-full aspect-4/3 ll-monogram-panel flex flex-col items-center justify-center relative border-b border-[var(--ll-border)]"
+          aria-hidden="true"
+        >
+          <div className="h-[3px] w-full bg-[var(--ll-orange)] absolute top-0 left-0" />
+          <span className="font-secondary font-bold text-4xl ll-monogram-ink tracking-tight">
+            {initials}
+          </span>
+          <span className="text-[10px] uppercase tracking-[0.2em] ll-monogram-sub mt-2 font-semibold">
+            Levithon Labs
+          </span>
+        </div>
+      )}
+      <div className="p-5 flex-1">
+        <h4 className="text-lg font-bold text-[var(--ll-ink)] mb-1">{name}</h4>
+        <p className="text-[var(--ll-orange)] text-xs font-semibold uppercase tracking-wide mb-2.5">
+          {role}
+        </p>
+        {bio && (
+          <p className="text-[var(--ll-body)] text-sm leading-relaxed">{bio}</p>
         )}
-        <div className="absolute inset-0 bg-linear-to-t from-primary-light/30 via-transparent to-transparent pointer-events-none" />
       </div>
-      <h4 className="text-h5-sm font-bold text-white mb-1">{name}</h4>
-      <p className="text-primary text-sm font-medium mb-2">{role}</p>
-      {bio && <p className="text-text-dark text-sm leading-relaxed">{bio}</p>}
     </div>
   );
 }

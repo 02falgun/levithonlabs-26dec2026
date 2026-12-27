@@ -1,25 +1,31 @@
 import Link from "next/link";
 import { readMarkdownEntry } from "@/lib/content";
 import type { CtaSection } from "@/types";
-import Badge from "./Badge";
+import DotWavePattern from "./DotWavePattern";
 
 export default function CallToAction() {
   const { data } = readMarkdownEntry<CtaSection>("sections/call-to-action.md");
   if (!data.enable) return null;
 
   return (
-    <section className="section">
-      <div className="container bg-light py-20 rounded-4xl relative overflow-hidden isolate">
-        <div className="section-container">
-          <div className="section-intro centralize">
-            {data.badge && <Badge title={data.badge} />}
+    <section className="section pt-8 pb-20">
+      <div className="container">
+        <div className="ll-navy-band border rounded-2xl p-10 sm:p-14 lg:p-16 relative overflow-hidden">
+          <DotWavePattern className="absolute right-0 bottom-0 w-80 lg:w-[440px] opacity-85" />
+          <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-[#F28430] via-[#FDBA74] to-transparent" />
+          <div className="relative z-10 max-w-2xl">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] ll-band-accent block mb-4">
+              Let&apos;s Collaborate
+            </span>
             <h2
-              className="title hasHighlight lg:col-7"
+              className="text-3xl lg:text-4xl font-bold ll-band-heading hasHighlight mb-4"
               dangerouslySetInnerHTML={{ __html: data.title }}
             />
-            <p className="subtitle text-h6-sm lg:col-6">{data.description}</p>
+            <p className="ll-band-body text-base sm:text-lg mb-8 leading-relaxed">
+              {data.description}
+            </p>
             {data.button?.enable && (
-              <div className="flex flex-wrap justify-center items-center gap-4 mt-9">
+              <div className="flex flex-wrap gap-3">
                 {data.button.link && (
                   <Link href={data.button.link} className="btn btn-primary">
                     {data.button.label}
@@ -28,7 +34,7 @@ export default function CallToAction() {
                 {data.button.secondary_label && data.button.secondary_link && (
                   <Link
                     href={data.button.secondary_link}
-                    className="btn btn-outline"
+                    className="btn btn-outline-light"
                   >
                     {data.button.secondary_label}
                   </Link>
@@ -36,16 +42,6 @@ export default function CallToAction() {
               </div>
             )}
           </div>
-        </div>
-        <div
-          className="absolute bottom-0 right-0 size-120 xl:size-280 blur-2xl translate-x-2/5 translate-y-1/2 -z-10 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle, color-mix(in srgb, var(--color-primary) 60%, white) 0%, var(--color-primary) 10%, transparent 60%)",
-          }}
-        />
-        <div className="absolute top-1/2 -translate-y-1/2 h-1/2 w-full overflow-hidden pointer-events-none">
-          <canvas className="heroSporeCanvas w-full" />
         </div>
       </div>
     </section>

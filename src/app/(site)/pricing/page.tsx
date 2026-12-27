@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Badge from "@/components/site/Badge";
 import CallToAction from "@/components/site/CallToAction";
 import FaqSection from "@/components/site/FaqSection";
+import PageHeader from "@/components/site/PageHeader";
 import PricingSection from "@/components/site/PricingSection";
 import { readMarkdownEntry } from "@/lib/content";
 import type { PricingData } from "@/types";
@@ -17,90 +17,63 @@ export default function PricingPage() {
 
   return (
     <>
-      <section className="section-ph pb-0 relative overflow-hidden">
-        <div className="container relative">
-          <div className="absolute top-0 left-0 w-full pointer-events-none">
-            <div className="h-100 w-full overflow-hidden -translate-y-10">
-              <canvas className="heroSporeCanvas w-full" />
-            </div>
-          </div>
-          <div className="row justify-center">
-            <div className="mb-10 text-center relative z-10">
-              <h1
-                className="mb-6 lg:col-9 mx-auto text-h3 lg:text-h1 hasHighlight"
-                dangerouslySetInnerHTML={{ __html: data.page_header.title }}
-              />
-              <p className="mb-10 lg:col-6 mx-auto text-text-light text-base">
-                {data.page_header.content}
-              </p>
-            </div>
-          </div>
-        </div>
-        <div
-          className="absolute left-1/2 top-0 -translate-y-1/2 -translate-x-1/2 size-160 xl:size-300 -z-20 blur-2xl pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle, var(--color-primary) 0%, color-mix(in srgb, var(--color-primary) 78%, transparent) 20%, transparent 70%)",
-          }}
-        />
-        <PricingSection data={data} isHome={false} />
-      </section>
+      <PageHeader
+        eyebrow="Pricing"
+        title={data.page_header.title}
+        subtitle={data.page_header.content}
+      />
+
+      <PricingSection data={data} isHome={false} />
 
       {data.comparison.enable && (
-        <section className="section relative isolate overflow-hidden">
+        <section className="section ll-mist-band border-y border-[var(--ll-border)]">
           <div className="container">
-            <div className="section-container">
-              <div className="section-intro centralize">
-                <Badge title={data.comparison.badge} />
-                <h2
-                  className="title hasHighlight"
-                  dangerouslySetInnerHTML={{ __html: data.comparison.title }}
-                />
-              </div>
-              <div className="section-content">
-                <div className="overflow-x-auto">
-                  <div className="relative min-w-220 overflow-hidden rounded-3xl border border-border/80 bg-light/70 text-text shadow-[0_24px_80px_rgba(0,0,0,0.35)] backdrop-blur-md">
-                    <div className="grid grid-cols-[1.4fr_1fr_1fr_1fr] items-center text-sm md:text-base font-primary text-text relative z-10">
-                      {data.comparison.headers.map((h, i) => (
-                        <div
-                          key={h.label}
-                          className={`px-6 py-5 text-h6 font-semibold text-white ${
-                            i === 0 ? "" : "text-center"
-                          }`}
+            <div className="max-w-2xl mb-10">
+              <span className="ll-eyebrow mb-3">{data.comparison.badge ?? "Summary"}</span>
+              <h2
+                className="text-3xl lg:text-4xl font-bold hasHighlight"
+                dangerouslySetInnerHTML={{ __html: data.comparison.title }}
+              />
+            </div>
+            <div className="ll-card overflow-x-auto">
+              <table className="w-full min-w-[680px] text-left border-collapse">
+                <thead className="ll-table-head border-b border-[var(--ll-border)]">
+                  <tr>
+                    {data.comparison.headers.map((h, i) => (
+                      <th
+                        key={h.label}
+                        className={`px-6 py-4 text-sm font-semibold ${
+                          i === 0 ? "text-left" : "text-center"
+                        }`}
+                      >
+                        {h.label}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.comparison.rows.map((row, i) => (
+                    <tr
+                      key={row.feature}
+                      className={`border-t border-[var(--ll-border)] ${
+                        i % 2 === 1 ? "bg-[var(--ll-mist)]/60" : ""
+                      }`}
+                    >
+                      <td className="px-6 py-4 font-semibold text-[var(--ll-ink)] text-sm">
+                        {row.feature}
+                      </td>
+                      {row.values.map((val, valIndex) => (
+                        <td
+                          key={valIndex}
+                          className="px-6 py-4 text-center text-sm text-[var(--ll-body)] font-medium"
                         >
-                          {h.label}
-                        </div>
+                          {String(val)}
+                        </td>
                       ))}
-                    </div>
-
-                    <div className="relative z-10">
-                      {data.comparison.rows.map((row, i) => (
-                        <div
-                          key={row.feature}
-                          className={`grid grid-cols-[1.4fr_1fr_1fr_1fr] items-center border-t border-border/60 ${
-                            i % 2 === 0 ? "bg-white/5" : ""
-                          }`}
-                        >
-                          <div className="px-6 py-4 text-white">
-                            {row.feature}
-                          </div>
-                          {row.values.map((val, valIndex) => (
-                            <div key={valIndex} className="px-6 py-4 text-center">
-                              <span
-                                className={`font-medium ${
-                                  valIndex === 0 ? "text-white" : "text-text"
-                                }`}
-                              >
-                                {String(val)}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </section>

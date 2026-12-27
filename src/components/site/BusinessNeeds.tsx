@@ -9,58 +9,48 @@ export default function BusinessNeeds() {
   if (!data.enable) return null;
 
   return (
-    <section className="section relative isolate">
+    <section className="section ll-mist-band border-y border-[var(--ll-border)]">
       <div className="container">
-        <div className="section-container">
-          <div className="section-intro centralize">
-            <h2
-              className="title hasHighlight"
-              dangerouslySetInnerHTML={{ __html: data.title }}
-            />
-          </div>
-          <div className="section-content">
-            <div className="flex flex-col gap-y-2 px-4">
-              {data.items.map((item) => (
-                <div
-                  key={item.number}
-                  className="p-8 xl:px-40 xl:py-6 relative"
-                  data-bn-card={item.number}
-                >
-                  <div className="flex items-center flex-col lg:flex-row lg:justify-between gap-6">
-                    {item.icon && (
-                      <div className="size-20 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center max-lg:order-1 shrink-0">
-                        <DynamicIcon
-                          icon={item.icon}
-                          className="size-8 text-primary"
-                        />
-                      </div>
-                    )}
-                    <div className="relative grid place-items-center max-lg:order-0 min-w-52">
-                      <div className="text-[5rem] lg:text-[100px] font-extrabold t-stroke text-transparent leading-none">
-                        {item.number}
-                      </div>
-                      <h3 className="text-h5-sm font-bold absolute text-white whitespace-nowrap">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <p className="lg:col-5 text-sm sm:text-base max-lg:my-4 max-lg:order-3 max-lg:text-center text-text">
-                      {item.content}
-                    </p>
-                  </div>
-                  <div className="absolute inset-0 size-full -z-10 pointer-events-none">
-                    <div
-                      className="border border-border size-full rounded-t-4xl rounded-b-4xl bg-primary/5 corner-squircle"
-                      style={{ transform: "perspective(100px) rotateX(-2deg)" }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="max-w-2xl mb-12">
+          <span className="ll-eyebrow mb-3">How We Deliver</span>
+          <h2
+            className="text-3xl lg:text-4xl font-bold hasHighlight"
+            dangerouslySetInnerHTML={{ __html: data.title }}
+          />
         </div>
-      </div>
-      <div className="absolute inset-0 grid place-items-center size-full -z-10 pointer-events-none">
-        <div className="size-225 bg-radial from-primary/30 to-transparent from-0% to-70% rounded-full" />
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {data.items.map((item) => (
+            <div
+              key={item.number}
+              data-reveal
+              className="ll-card ll-card-hover p-6 flex flex-col justify-between relative overflow-hidden"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-5">
+                  <span className="font-secondary font-bold text-2xl text-[var(--ll-orange)]">
+                    {item.number}
+                  </span>
+                  {item.icon && (
+                    <div className="size-10 rounded-lg bg-[var(--ll-mist)] border border-[var(--ll-border)] flex items-center justify-center">
+                      <DynamicIcon
+                        icon={item.icon}
+                        className="size-4 text-[var(--ll-teal)]"
+                      />
+                    </div>
+                  )}
+                </div>
+                <h3 className="text-base font-bold text-[var(--ll-ink)] tracking-wide mb-2.5">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-[var(--ll-body)] leading-relaxed">
+                  {item.content}
+                </p>
+              </div>
+              <div className="h-[3px] w-10 bg-[var(--ll-teal)] rounded-full mt-6" />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

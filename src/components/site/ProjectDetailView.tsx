@@ -16,8 +16,8 @@ export default async function ProjectDetailView({ slug }: { slug: string }) {
     return (
       <section className="section-ph text-center">
         <div className="container max-w-2xl mx-auto">
-          <h1 className="text-h2 mb-4">Unable to Load Project</h1>
-          <p className="text-text mb-8">{error}</p>
+          <h1 className="text-3xl font-bold mb-4">Unable to Load Project</h1>
+          <p className="text-[var(--ll-body)] mb-8">{error}</p>
           <Link href="/portfolio" className="btn btn-primary">
             Explore Our Portfolio
           </Link>
@@ -38,17 +38,18 @@ export default async function ProjectDetailView({ slug }: { slug: string }) {
       <ProjectDetailContent project={project} />
 
       {relatedProjects.length > 0 && (
-        <section className="section-sm">
+        <section className="section ll-mist-band border-t border-[var(--ll-border)]">
           <div className="container">
             <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
-              <h2 className="text-h3">
-                Related <span className="text-primary">Projects</span>
-              </h2>
+              <div>
+                <span className="ll-eyebrow mb-2">More Work</span>
+                <h2 className="text-3xl font-bold">Related Projects</h2>
+              </div>
               <Link href="/portfolio" className="btn btn-outline btn-sm">
-                View All Projects
+                View All Projects →
               </Link>
             </div>
-            <div className="grid gap-7">
+            <div className="grid gap-6">
               {relatedProjects.map((rel) => (
                 <ProjectCardView
                   key={rel.id || rel.slug}
@@ -60,14 +61,6 @@ export default async function ProjectDetailView({ slug }: { slug: string }) {
           </div>
         </section>
       )}
-
-      <section className="section-sm">
-        <div className="container text-center">
-          <Link href="/portfolio" className="btn btn-outline">
-            ← Back to Portfolio
-          </Link>
-        </div>
-      </section>
 
       <CallToAction />
     </>

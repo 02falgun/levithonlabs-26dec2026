@@ -9,59 +9,55 @@ export default function ComparisonRow() {
   if (!data.enable) return null;
 
   return (
-    <section className="section relative isolate overflow-x-hidden">
+    <section className="section">
       <div className="container">
-        <div className="section-container">
-          <div className="section-intro centralize">
+        <div className="grid lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
+            <span className="ll-eyebrow mb-3">Why Levithon Labs</span>
             <h2
-              className="title hasHighlight"
+              className="text-3xl lg:text-4xl font-bold hasHighlight mb-4"
               dangerouslySetInnerHTML={{ __html: data.title }}
             />
+            <p className="text-[var(--ll-body)] leading-relaxed">
+              Working with one coordinated team eliminates handoff friction
+              between engineers, designers, researchers and strategists.
+            </p>
           </div>
-          <div className="section-content">
-            <div className="flex flex-col gap-y-5 px-4">
-              {data.items.map(({ title, price, description, icon }) => (
-                <div
-                  key={title}
-                  className="relative max-lg:border max-lg:border-border max-lg:rounded-4xl max-lg:p-6 max-lg:corner-squircle"
-                >
-                  <div className="flex items-center flex-col lg:flex-row lg:justify-between w-full gap-y-4 lg:gap-x-6">
-                    <div className="bg-body border border-border px-5 w-full py-3 rounded-full flex items-center justify-center relative z-10 gap-x-2.5 lg:max-w-76">
-                      {icon && (
-                        <DynamicIcon
-                          icon={icon}
-                          className="size-4 text-primary shrink-0"
-                        />
-                      )}
-                      <span className="font-semibold text-white text-base text-center">
-                        {title}
-                      </span>
-                    </div>
 
+          <div className="lg:col-span-8 space-y-3">
+            {data.items.map(({ title, price, description, icon }) => (
+              <div
+                key={title}
+                data-reveal
+                className="ll-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[var(--ll-teal)] transition-colors"
+              >
+                <div className="flex items-start gap-4">
+                  {icon && (
+                    <div className="size-11 rounded-lg bg-[var(--ll-orange-soft)] flex items-center justify-center shrink-0">
+                      <DynamicIcon
+                        icon={icon}
+                        className="size-5 text-[var(--ll-orange)]"
+                      />
+                    </div>
+                  )}
+                  <div>
+                    <h3 className="text-lg font-bold text-[var(--ll-ink)]">
+                      {title}
+                    </h3>
                     {description && (
-                      <div className="bg-body/80 border border-border/60 rounded-full px-5 py-2 text-sm text-text text-center relative z-10 max-w-md">
+                      <p className="text-sm text-[var(--ll-body)] mt-1">
                         {description}
-                      </div>
+                      </p>
                     )}
-
-                    <div className="bg-body border border-primary/30 px-5 w-full py-3 rounded-full flex items-center justify-center relative z-10 gap-x-2 lg:max-w-60">
-                      <span className="text-primary font-secondary font-bold text-sm tracking-wide">
-                        {price}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="absolute inset-0 items-center -z-10 hidden lg:flex">
-                    <div className="border-t border-border border-dashed w-full" />
                   </div>
                 </div>
-              ))}
-            </div>
+                <span className="inline-flex items-center px-3.5 py-1.5 rounded-md bg-[var(--ll-mist)] border border-[var(--ll-border)] text-xs font-semibold text-[var(--ll-teal)] whitespace-nowrap shrink-0 self-start sm:self-center">
+                  {price}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-      <div className="absolute inset-0 grid place-items-center size-full -z-10 pointer-events-none">
-        <div className="size-225 bg-radial from-primary-light/30 to-transparent from-0% to-70% rounded-full" />
       </div>
     </section>
   );

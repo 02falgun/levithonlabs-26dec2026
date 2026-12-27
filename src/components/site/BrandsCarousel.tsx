@@ -6,19 +6,17 @@ export default function BrandsCarousel() {
   if (!data.enable) return null;
 
   return (
-    <section className="section-sm pt-16 xl:pt-20">
+    <section className="py-12 border-y border-[var(--ll-border)] ll-mist-band">
       <div className="container">
-        <div className="text-center mb-10">
-          <p
-            className="text-text-light text-base"
-            dangerouslySetInnerHTML={{ __html: data.title }}
-          />
-        </div>
-        <div className="flex gap-3 sm:gap-4 flex-wrap justify-center items-center">
+        <p
+          className="text-center text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ll-muted)] mb-7"
+          dangerouslySetInnerHTML={{ __html: data.title }}
+        />
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {(data.names ?? []).map((name) => (
             <div
               key={name}
-              className="px-5 py-3 rounded-full bg-white/5 border border-border text-text-light font-secondary font-semibold text-sm sm:text-base tracking-tight hover:border-primary/40 hover:text-white transition-colors duration-200"
+              className="flex items-center justify-center text-center px-3 py-4 rounded-lg bg-[var(--ll-surface)] border border-[var(--ll-border)] text-[var(--ll-ink)] font-secondary font-bold text-xs sm:text-sm leading-tight"
             >
               {name}
             </div>

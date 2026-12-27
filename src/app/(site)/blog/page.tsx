@@ -17,23 +17,24 @@ export default function BlogPage() {
   return (
     <>
       <PageHeader
+        eyebrow="Insights"
         title={data.page_header?.title ?? "Insights & <strong>Published Research</strong>"}
         subtitle={data.description}
       />
 
-      <section className="section pt-6">
-        <div className="container relative isolate">
-          <div className="max-w-3xl mx-auto rounded-3xl bg-light border border-border p-10 lg:p-12 text-center">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary text-xs font-medium mb-6">
+      <section className="section">
+        <div className="container">
+          <div className="max-w-3xl mx-auto ll-card p-10 lg:p-12 text-center border-t-4 border-t-[var(--ll-teal)]">
+            <span className="inline-block px-3 py-1 rounded bg-[var(--ll-orange-soft)] text-[var(--ll-orange)] text-xs font-semibold mb-5">
               Published Research
             </span>
-            <h2 className="text-h3 font-bold text-white mb-4">
+            <h2 className="text-3xl font-bold text-[var(--ll-ink)] mb-4">
               {data.empty_state?.title ?? "Articles Coming Soon"}
             </h2>
-            <p className="text-text mb-8 leading-relaxed">
+            <p className="text-[var(--ll-body)] mb-8 leading-relaxed">
               {data.empty_state?.description}
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
+            <div className="flex flex-wrap justify-center gap-3">
               <Link
                 href={
                   data.empty_state?.button_link ??

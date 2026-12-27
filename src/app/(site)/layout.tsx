@@ -36,7 +36,7 @@ export default function SiteLayout({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
       />
       <Header />
-      <main id="main-content" className="overflow-x-hidden md:overflow-x-auto">
+      <main id="main-content" className="overflow-x-clip">
         {children}
       </main>
       <Footer />

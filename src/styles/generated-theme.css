@@ -6,16 +6,18 @@
 
 @theme {
   /* === Colors === */
-  --color-primary: #FFA057;
+  --color-primary: #F28430;
   --color-primary-light: #E06B1F;
-  --color-secondary: #FF4D4F;
-  --color-body: #03010E;
-  --color-border: #202128;
-  --color-light: #0B0C17;
-  --color-dark: #040404;
-  --color-text: #DAD4DE;
-  --color-text-dark: #817E84;
-  --color-text-light: #E5E5E5;
+  --color-secondary: #DC2626;
+  --color-navy: #1F1915;
+  --color-teal: #D96B27;
+  --color-body: #FFFFFF;
+  --color-border: #F3E1D3;
+  --color-light: #FFFFFF;
+  --color-dark: #FFF7F0;
+  --color-text: #4A4139;
+  --color-text-dark: #75685D;
+  --color-text-light: #1F1915;
 
   /* === Font Families === */
   --font-primary: Inter Tight, sans-serif;

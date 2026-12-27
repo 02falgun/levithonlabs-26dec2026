@@ -17,29 +17,37 @@ export default function IntegrationsPage() {
 
   return (
     <>
-      <PageHeader title={data.page_header.title} />
+      <PageHeader
+        eyebrow="Technologies & Tools"
+        title={data.page_header.title}
+        subtitle={data.description}
+      />
 
       {data.integrations.enable && (
-        <section className="section pt-0">
+        <section className="section">
           <div className="container">
-            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-              {data.integrations.items.map((item) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {data.integrations.items.map((item, idx) => (
                 <div
                   key={item.title}
-                  className="p-6 xl:p-8 rounded-2xl bg-light border border-border group hover:border-primary/40 transition-all duration-300 text-center"
+                  className="ll-card ll-card-hover p-7 flex flex-col items-start"
                 >
-                  <div className="mb-4 size-14 mx-auto rounded-xl bg-white/5 border border-border/60 grid place-items-center">
+                  <div className="mb-4 size-12 rounded-lg bg-[var(--ll-mist)] border border-[var(--ll-border)] grid place-items-center">
                     <DynamicIcon
                       icon={item.icon}
-                      className={`text-2xl ${item.class ?? ""}`}
+                      className={`text-xl ${
+                        idx % 2 === 0
+                          ? "text-[var(--ll-orange)]"
+                          : "text-[var(--ll-teal)]"
+                      }`}
                     />
                   </div>
                   {item.category && (
-                    <span className="block text-[11px] uppercase tracking-wider text-primary font-medium mb-1.5">
+                    <span className="text-[11px] uppercase tracking-wider text-[var(--ll-teal)] font-semibold mb-1.5">
                       {item.category}
                     </span>
                   )}
-                  <h3 className="text-h6 font-semibold text-white">
+                  <h3 className="text-base font-bold text-[var(--ll-ink)]">
                     {item.title}
                   </h3>
                 </div>

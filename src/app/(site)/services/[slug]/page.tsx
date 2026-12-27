@@ -132,21 +132,30 @@ export default async function ServiceDetailPage({
 
   return (
     <>
-      <PageHeader title={service.title} subtitle={service.subtitle} />
+      <PageHeader
+        eyebrow={service.badge}
+        title={service.title}
+        subtitle={service.subtitle}
+      />
 
-      <section className="section pt-0">
+      <section className="section">
         <div className="container">
-          <div className="rounded-3xl bg-light border border-border p-8 lg:p-12">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10 pb-8 border-b border-border">
+          <div className="ll-card p-8 lg:p-12 border-t-4 border-t-[var(--ll-orange)]">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10 pb-8 border-b border-[var(--ll-border)]">
               <div className="flex items-center gap-4">
-                <div className="size-14 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0">
-                  <DynamicIcon icon={service.icon} className="size-6 text-primary" />
+                <div className="size-13 rounded-xl bg-[var(--ll-orange-soft)] flex items-center justify-center shrink-0">
+                  <DynamicIcon
+                    icon={service.icon}
+                    className="size-6 text-[var(--ll-orange)]"
+                  />
                 </div>
                 <div>
-                  <span className="text-xs font-medium uppercase tracking-wider text-primary">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--ll-teal)]">
                     {service.badge}
                   </span>
-                  <h2 className="text-h4 font-bold text-white">Core Offerings</h2>
+                  <h2 className="text-2xl font-bold text-[var(--ll-ink)]">
+                    Core Offerings
+                  </h2>
                 </div>
               </div>
               <Link
@@ -161,27 +170,21 @@ export default async function ServiceDetailPage({
               {service.offerings.map((item) => (
                 <div
                   key={item}
-                  className="flex items-start gap-3 p-5 rounded-2xl bg-body/70 border border-border/70"
+                  className="flex items-start gap-3 p-4 rounded-lg bg-[var(--ll-mist)] border border-[var(--ll-border)]"
                 >
-                  <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                      <path
-                        d="M2.917 7L5.25 9.333l5.833-5.833"
-                        stroke="var(--color-primary)"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                  <span className="text-white font-medium">{item}</span>
+                  <span className="size-5 rounded-full bg-[var(--ll-teal)]/15 text-[var(--ll-teal)] flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+                    ✓
+                  </span>
+                  <span className="text-[var(--ll-ink)] font-medium text-sm">
+                    {item}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
 
           <div className="mt-16">
-            <h3 className="text-h4 text-white font-bold mb-6">
+            <h3 className="text-2xl font-bold text-[var(--ll-ink)] mb-6">
               Explore Other Disciplines
             </h3>
             <div className="grid md:grid-cols-3 gap-5">
@@ -189,21 +192,24 @@ export default async function ServiceDetailPage({
                 <Link
                   key={other.slug}
                   href={`/services/${other.slug}`}
-                  className="group rounded-2xl bg-light border border-border p-7 hover:border-primary/50 transition-colors"
+                  className="group ll-card ll-card-hover p-7"
                 >
-                  <div className="size-10 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center mb-4">
-                    <DynamicIcon icon={other.icon} className="size-4 text-primary" />
+                  <div className="size-10 rounded-lg bg-[var(--ll-mist)] border border-[var(--ll-border)] flex items-center justify-center mb-4">
+                    <DynamicIcon
+                      icon={other.icon}
+                      className="size-4 text-[var(--ll-teal)]"
+                    />
                   </div>
-                  <h4 className="text-h6 text-white font-bold group-hover:text-primary transition-colors mb-2">
+                  <h4 className="text-lg font-bold text-[var(--ll-ink)] group-hover:text-[var(--ll-orange)] transition-colors mb-2">
                     {other.title}
                   </h4>
-                  <p className="text-sm text-text-dark">{other.subtitle}</p>
+                  <p className="text-sm text-[var(--ll-body)]">{other.subtitle}</p>
                 </Link>
               ))}
             </div>
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-10 text-center">
             <Link href="/services" className="btn btn-outline">
               ← All Services
             </Link>

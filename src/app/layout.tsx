@@ -20,16 +20,18 @@ const urbanist = Urbanist({
 
 const baseUrl = config.site.base_url.replace(/\/$/, "");
 
+// Light mode is default (inspired by clean corporate tech aesthetic);
+// user preference persists across sessions with zero flash.
 const themeInitScript = `
 (function () {
   try {
     var stored = localStorage.getItem("levithon-theme");
-    var theme = stored === "light" || stored === "dark" ? stored : "dark";
+    var theme = stored === "dark" || stored === "light" ? stored : "light";
     document.documentElement.setAttribute("data-theme", theme);
     document.documentElement.style.colorScheme = theme;
   } catch (e) {
-    document.documentElement.setAttribute("data-theme", "dark");
-    document.documentElement.style.colorScheme = "dark";
+    document.documentElement.setAttribute("data-theme", "light");
+    document.documentElement.style.colorScheme = "light";
   }
 })();
 `;
@@ -69,7 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
       className={`${interTight.variable} ${urbanist.variable}`}
     >
